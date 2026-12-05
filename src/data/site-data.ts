@@ -5,10 +5,10 @@ export const siteContent = {
   eventName: 'HackCWRU',
   eventYear: '2027',
   // Keep the current poster date independent from the preview calendar dates.
-  heroDateLabel: 'Jan 25–27, 2027',
+  heroDateLabel: 'Jan 21–24, 2027',
   venueName: 'Case Western Reserve University',
   venueLocation: 'Cleveland, Ohio',
-  aboutCopy: 'HackCWRU brings together student innovators to Case Western Reserve University for Cleveland’s biggest hackathon. Over an action-packed 36 hours, hackers of all backgrounds and experience levels assemble to design and build groundbreaking projects.',
+  aboutCopy: 'HackCWRU brings together student innovators to Case Western Reserve University for Cleveland’s biggest hackathon. Over an action-packed weekend, hackers of all backgrounds and experience levels assemble to design and build groundbreaking projects.',
 }
 
 export const siteTitle = `${siteContent.eventName} ${siteContent.eventYear}`

@@ -35,12 +35,12 @@ export const faqContent: FAQContent = {
         {
       id: 'format',
       question: 'Is HackCWRU in person or virtual?',
-      answer: 'HackCWRU 2027 will take place in person.',
+      answer: 'HackCWRU 2027 will take place strictly in person.',
     },
     {
       id: 'age',
       question: 'What is the age policy?',
-      answer: 'There is no separate age minimum. HackCWRU is open to students who are currently matriculated at a college or university, whether they are in an undergraduate or graduate program.',
+      answer: 'There is no separate age minimum. HackCWRU is open to students who are currently matriculated at a high school, college, or university (whether they are in an undergraduate or graduate program).',
     },
     {
       id: 'why',
