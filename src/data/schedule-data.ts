@@ -4,6 +4,7 @@ export interface ScheduleEvent {
   color: 'amber' | 'green' | 'blue' | 'purple'
   time?: string
   timeZone?: string
+  block?: 1 | 2
 }
 
 export interface ScheduleDay {
@@ -13,47 +14,41 @@ export interface ScheduleDay {
   events: ScheduleEvent[]
 }
 
-// Preview calendar labels. These intentionally retain the existing calendar dates.
+// Calendar labels and the confirmed event agenda.
 export const scheduleContent = {
   title: 'Schedule',
-  dateRangeLabel: 'JAN 22–24, 2027',
+  dateRangeLabel: 'JAN 21–24, 2027',
   monthShort: 'JAN',
   monthName: 'January',
   year: '2027',
-  previewLabel: 'Preview · times coming soon',
-  agendaLabel: 'Preview agenda',
+  agendaLabel: 'Event agenda',
   defaultEventTime: 'TBA',
   timeZoneLabel: 'EST',
   timeZoneNote: 'All times Eastern',
 }
 
-// Replace the preview agenda and add event time/timeZone overrides when confirmed.
+// Event time/timeZone overrides are set on this confirmed agenda.
 export const scheduleDays: ScheduleDay[] = [
   {
-    date: '2027-01-22', day: '22', weekday: 'Friday',
+    date: '2027-01-21', day: '21', weekday: 'Thursday',
     events: [
-      { title: 'Check-in', detail: 'Pick up your badge. Meet your people.', color: 'amber' },
-      { title: 'Opening ceremony', detail: 'A new window of possibility.', color: 'green' },
-      { title: 'Team formation', detail: 'Find the people behind your next idea.', color: 'blue' },
-      { title: 'Hacking begins', detail: 'Make your first commit.', color: 'purple' },
+      { title: 'Opening Ceremony + Dinner', detail: 'Speaker, rules and prizes. Communications run through Discord. Pizza provided!', color: 'green', time: '4:00 PM', timeZone: 'EST' },
+      { title: 'Hacking begins', detail: 'Engineering track participants may use ThinkBox all day Thursday, Friday, and Saturday.', color: 'purple', time: '5:00 PM', timeZone: 'EST' },
     ],
   },
   {
-    date: '2027-01-23', day: '23', weekday: 'Saturday',
+    date: '2027-01-22', day: '22 - 23', weekday: 'Friday & Saturday',
     events: [
-      { title: 'Keep building', detail: 'Bring the idea to life.', color: 'green' },
-      { title: 'Workshops', detail: 'Learn something new along the way.', color: 'blue' },
-      { title: 'Mentor hours', detail: 'Work through the tricky parts.', color: 'purple' },
-      { title: 'Project check-in', detail: 'Test, refine, repeat.', color: 'amber' },
+      { title: 'Hacking continues', detail: 'Everyone continues working on their projects.', color: 'purple', time: '8:00 AM', timeZone: 'EST' },
+      { title: 'Workshops', detail: 'Workshops in ThinkBox throughout the afternoon and evening.', color: 'blue', time: '1:00 PM', timeZone: 'EST' }
     ],
   },
   {
     date: '2027-01-24', day: '24', weekday: 'Sunday',
     events: [
-      { title: 'Final submissions', detail: 'Put the finishing touches on.', color: 'amber' },
-      { title: 'Project demos', detail: 'Show the world what you made.', color: 'blue' },
-      { title: 'Judging', detail: 'Tell the story behind your project.', color: 'purple' },
-      { title: 'Closing ceremony', detail: 'Celebrate the weekend together.', color: 'green' },
+      { title: 'Project Submission', detail: 'Submit your project.', color: 'amber', time: '12:00 PM', timeZone: 'EST' },
+      { title: 'Judging Check-in', detail: 'Teams should arrive at the judging location for check-in.', color: 'purple', time: '12:30 PM', timeZone: 'EST' },
+      { title: 'Gallery Walk', detail: 'The gallery walk starts.', color: 'blue', time: '1:00 PM', timeZone: 'EST' },
     ],
   },
 ]

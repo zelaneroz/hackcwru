@@ -12,7 +12,6 @@ export function mountScheduleCalendars(host: HTMLElement): { destroy(): void } {
   stage.innerHTML = `
     <header class="schedule-calendars-heading">
       <div><p>${scheduleContent.dateRangeLabel}</p><h2>${scheduleContent.title}</h2></div>
-      <span class="schedule-calendars-preview">${scheduleContent.previewLabel}</span>
     </header>
     <div class="schedule-calendar-restores" aria-label="Reopen calendars" hidden>
       ${scheduleDays.map((day, index) => `<button type="button" class="mac-calendar-restore" data-restore="${index}" hidden>Open ${scheduleContent.monthName} ${day.day}</button>`).join('')}
@@ -51,16 +50,29 @@ export function mountScheduleCalendars(host: HTMLElement): { destroy(): void } {
 
   function renderDay(calendar: HTMLElement, dayIndex: number) {
     const day = scheduleDays[dayIndex]!
-    calendar.querySelector<HTMLElement>('.mac-calendar-day-number')!.textContent = day.day
+    calendar.querySelector<HTMLElement>('.mac-calendar-day-number')!.textContent = day.day.match(/\d{1,2}/)?.[0] ?? day.day
     calendar.querySelector<HTMLElement>('.mac-calendar-weekday')!.textContent = day.weekday
     const date = calendar.querySelector<HTMLTimeElement>('.mac-calendar-full-date')!
     date.dateTime = day.date
     date.textContent = `${scheduleContent.monthName} ${day.day}, ${scheduleContent.year}`
-    calendar.querySelector<HTMLOListElement>('.mac-calendar-agenda')!.innerHTML = day.events.map((event) => `
+    const agenda = calendar.querySelector<HTMLOListElement>('.mac-calendar-agenda')!
+    const renderEvents = (events: typeof day.events) => events.map((event) => `
       <li class="mac-calendar-event mac-calendar-event--${event.color}">
         <div class="mac-calendar-event-copy"><h4>${event.title}</h4><p>${event.detail}</p></div>
         <span class="mac-calendar-event-time"><strong>${event.time ?? scheduleContent.defaultEventTime}</strong><span>${event.timeZone ?? scheduleContent.timeZoneLabel}</span></span>
       </li>`).join('')
+
+    if (day.events.some((event) => event.block === 2)) {
+      const firstBlock = day.events.filter((event) => event.block !== 2)
+      const secondBlock = day.events.filter((event) => event.block === 2)
+      agenda.classList.add('mac-calendar-agenda--split')
+      agenda.innerHTML = `
+        <li class="mac-calendar-agenda-block"><ol>${renderEvents(firstBlock)}</ol></li>
+        <li class="mac-calendar-agenda-block"><ol>${renderEvents(secondBlock)}</ol></li>`
+    } else {
+      agenda.classList.remove('mac-calendar-agenda--split')
+      agenda.innerHTML = renderEvents(day.events)
+    }
   }
 
   windows.forEach((calendar, index) => renderDay(calendar, index))

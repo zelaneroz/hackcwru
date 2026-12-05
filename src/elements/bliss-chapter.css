@@ -19,10 +19,23 @@
   height: 100svh;
   height: 100dvh;
   overflow: hidden;
-  background: #83a251 url('/backgrounds/pixel-bliss-clear.png') center / cover no-repeat;
+  background: #83a251;
   image-rendering: pixelated;
   pointer-events: none;
   user-select: none;
+}
+
+.bliss-chapter-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: var(--bliss-scene-height, 180%);
+  min-height: 100%;
+  background: #83a251 url('/backgrounds/pixel-bliss-clear.png') center / cover no-repeat;
+  transform: translate3d(0, var(--bliss-scene-y, 0px), 0);
+  will-change: transform;
 }
 
 .bliss-chapter-clouds,
@@ -78,7 +91,6 @@
   color: #111;
   text-shadow: 0 1px #ffffffb3;
 }
-.bliss-chapter .schedule-calendars-preview { text-shadow: none; }
 .bliss-chapter .sponsors-grid-title {
   color: #000;
   text-shadow: -1px 0 #ffffffb3, 1px 0 #ffffffb3, 0 -1px #ffffffb3, 0 1px #ffffffb3;
@@ -95,6 +107,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bliss-chapter-scene { height: 100%; transform: none; will-change: auto; }
   .bliss-chapter-clouds,
   .bliss-chapter-grass { animation: none; transform: none; }
 }

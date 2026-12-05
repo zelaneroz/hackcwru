@@ -105,7 +105,6 @@ body, #app { width: 100%; min-width: 280px; background: #fff; }
 .hero-bracket { color: var(--brand-green); letter-spacing: -.075em; transform: translateY(-.06em); }
 
 .schedule-calendars-heading { color: var(--brand-blue); text-shadow: none; }
-.schedule-calendars-preview { color: #000; border-color: #000; background: #fff; }
 
 @media (max-width: 600px) {
   .hero { padding-inline: 4vw; }

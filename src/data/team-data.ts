@@ -41,6 +41,8 @@ export const teamMembers: TeamMember[] = [
     id: 'member-03',
     order: 3,
     name: 'Ninjin Bilgee',
+    linkedinUrl: 'www.linkedin.com/in/ninjin-bilgee',
+    githubUrl:'https://github.com/ninjin-bilgee',
     position: 'Treasurer',
     description: `
       lorem ipsum dolor sit amet
@@ -90,6 +92,7 @@ export const teamMembers: TeamMember[] = [
     id: 'member-07',
     order: 7,
     name: 'Blessing Masanga',
+    linkedinUrl: 'https://www.linkedin.com/in/blessing-masanga/',
     position: 'PR/Marketing',
     description: `
       lorem ipsum dolor sit amet
