@@ -5,7 +5,7 @@
   padding: clamp(10px, 1.4vw, 18px) max(4.6vw, env(safe-area-inset-right)) 8px max(4.6vw, env(safe-area-inset-left));
   background: #fff;
   color: #000;
-  font: 400 26px/1 'Computer Says No', 'Courier New', monospace;
+  font: 500 15px/1 'Avenir Next', Avenir, 'Helvetica Now Display', Helvetica, Arial, sans-serif;
 }
 
 .floating-nav-items {
@@ -43,16 +43,17 @@
 .floating-nav-link:focus-visible { outline: 2px solid #0b64c6; outline-offset: 5px; }
 
 @media (max-width: 700px) {
-  .floating-nav { padding-inline: max(20px, env(safe-area-inset-left)); font-size: 24px; }
+  .floating-nav { padding-inline: max(20px, env(safe-area-inset-left)); font-size: 14px; }
   .floating-nav-items { gap: 8px; }
   .floating-nav-link,
   .floating-nav-link[data-nav-section] { min-width: 0; min-height: 44px; padding-inline: 12px; }
 }
 
 @media (max-width: 560px) {
-  .floating-nav { padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); }
-  .floating-nav-items { flex-wrap: wrap; gap: 6px 8px; }
-  .floating-nav-link { flex: 1 1 0; min-height: 44px; padding-inline: 5px; }
-  .floating-nav-link[data-nav-section='tracks'] { flex: 0 0 auto; padding-inline: 12px; }
-  .floating-nav-link:nth-child(n + 4) { flex-basis: calc(50% - 4px); }
+  .floating-nav { padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); font-size: 13px; }
+  .floating-nav-items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 8px; }
+  .floating-nav-link,
+  .floating-nav-link[data-nav-section] { grid-column: span 2; min-height: 44px; padding-inline: 4px; }
+  .floating-nav-link[data-nav-section='tracks'] { white-space: normal; line-height: 1.15; }
+  .floating-nav-link:nth-child(n + 4) { grid-column: span 3; }
 }

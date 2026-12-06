@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" fill="none">
+  <!-- A distant layer keeps the recognizable crowns clear against the sky. -->
+  <g fill="#124b87">
+    <path d="M0 374h42v-30h57v30h45V297h48v-18h51v181H0z"/>
+    <path d="M231 460V269h70v-20h70v211zM389 460V306h57v-27h47v181z"/>
+    <path d="M497 460V341h44V242h48v218zM706 460V270h55v-28h38v218z"/>
+    <path d="M904 460V251h43v-16h36v225zM1090 460V301h64v-26h61v185z"/>
+    <path d="M1287 460V298h58v-25h61v187zM1430 460V326h71v-17h47v151zM1564 460v-86h36v86z"/>
+  </g>
+
+  <g fill="#05264f">
+    <!-- The varied low-rise base follows Cleveland's long, low waterfront. -->
+    <path d="M0 419h35v-17h34v-18h37v-37h60v-15h36v61h34v26h35v-13h33v54H0z"/>
+    <path d="M241 460V250h15v-8h86v8h14v210z"/>
+    <path d="M369 460V407h28v-31h28v-20h22v104z"/>
+    <path d="M443 460V237h37v-9h24v9h28v223z"/>
+    <path d="M532 460V388h35v-16h34v16h28v72z"/>
+
+    <!-- Key Tower: slender shaft, inset shoulders, pyramidal crown, and short mast. -->
+    <path id="key-tower" d="M604 460V169h7v-61h9V81l30-51 30 51v27h9v61h7v291z"/>
+    <path d="M648 31V14h4v17z"/>
+    <path d="M700 460V318h40v-7h29v48h19v101z"/>
+
+    <!-- 200 Public Square: broad, faceted crown between the two landmark towers. -->
+    <path id="public-square" d="M784 460V177h11v-17h17l13-22h44l13 22h17v17h10v283z"/>
+    <path d="M913 460V397h31v-13h24v76z"/>
+
+    <!-- Terminal Tower: tiered lantern, gently curved cupola, and narrow spire. -->
+    <path id="terminal-tower" d="M987 460V249h-8v-9h12v-35h8v-46h7v-25q0-13 10-29l8-20 8 20q10 16 10 29v25h7v46h8v35h12v9h-8v211z"/>
+    <path d="M1022 87V70h4v17z"/>
+    <path d="M1065 460V367h67v-11h35v104z"/>
+
+    <path d="M1173 460V258h-8v-9h115v9h-8v202z"/>
+    <path d="M1281 460V409h58v-24h41v24h38v51z"/>
+    <path d="M1426 460V366h31v-33h51l32 29v55h39v18h21v25z"/>
+    <path d="M0 448h1600v12H0z"/>
+  </g>
+
+  <!-- Broad planes and a few fine lines replace the old grid of pixel windows. -->
+  <g fill="#124b87">
+    <path d="M650 31 680 81v27h9v61h7v279h-46z"/>
+    <path d="m847 138 22 0 13 22h17v17h10v271h-62z"/>
+    <path d="M1024 87 1032 105q10 16 10 29v25h7v46h8v35h12v9h-8v199h-37z"/>
+    <path d="M1222 258h50v190h-50zM299 251h57v197h-57zM488 238h44v210h-44z"/>
+    <path d="M1508 333 1540 362v86h-32z"/>
+  </g>
+  <g stroke="#2d8ed3" stroke-width="2" opacity=".48">
+    <path d="M622 126v293m14-293v293m28-293v293m13-293v293M619 111h62M610 171h78"/>
+    <path d="M803 193v224m18-224v224m51-224v224m18-224v224M803 180h86M815 163h63"/>
+    <path d="M1001 258v157m15-157v157m17-157v157m15-157v157M997 249h54M1007 206h34M1007 161h34"/>
+    <path d="M1187 279v140m16-140v140m35-140v140m16-140v140M259 274h76m-76 30h76m-76 30h76m-76 30h76m-76 30h76"/>
+    <path d="M456 260h61m-61 32h61m-61 32h61m-61 32h61m-61 32h61M1440 381h54m-54 24h54"/>
+  </g>
+  <path d="M0 450h1600" stroke="#2d8ed3" stroke-width="2" opacity=".35"/>
+</svg>

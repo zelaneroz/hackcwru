@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="room" x2="0" y2="1">
+      <stop stop-color="#102841"/><stop offset="1" stop-color="#07142d"/>
+    </linearGradient>
+    <linearGradient id="desk" x2="0" y2="1">
+      <stop stop-color="#17334b"/><stop offset="1" stop-color="#0a1a30"/>
+    </linearGradient>
+    <linearGradient id="bezel" x2=".85" y2="1">
+      <stop stop-color="#42719b"/><stop offset="1" stop-color="#244b6b"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#4a779d"/><stop offset="1" stop-color="#2b5376"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#14213b"/><stop offset="1" stop-color="#090b1a"/>
+    </linearGradient>
+    <pattern id="blinds" width="1536" height="57" patternUnits="userSpaceOnUse">
+      <rect width="1536" height="57" fill="#102841"/>
+      <path d="M0 30h1536" stroke="#244b6b" stroke-width="10"/>
+      <path d="M0 39h1536" stroke="#07142d" stroke-width="3" opacity=".6"/>
+    </pattern>
+    <pattern id="keys" width="68" height="40" patternUnits="userSpaceOnUse">
+      <rect x="5" y="4" width="57" height="29" rx="5" fill="#7898b6"/>
+      <path d="M12 9h42" stroke="#b5c8d6" stroke-width="1.5" opacity=".55"/>
+    </pattern>
+    <clipPath id="window"><rect x="48" y="0" width="1440" height="468" rx="8"/></clipPath>
+  </defs>
+
+  <!-- A quiet blue room, with long clean slats rather than pixel texture. -->
+  <rect width="1536" height="1024" fill="url(#room)"/>
+  <g clip-path="url(#window)">
+    <rect x="48" width="1440" height="468" fill="url(#blinds)"/>
+    <path d="M48 455V360h38v24h31v-75h28v-12l19-31 19 31v12h26v87h34v-29h38v-17h31v105zm1145 0v-77h44v21h27v-41h30v-24h10v-31h9v-21l11-26 11 26v21h9v31h10v69h43v-25h39v-26h29v103z" fill="#08172e"/>
+    <g fill="#fff1c9" opacity=".4">
+      <rect x="158" y="328" width="7" height="14" rx="2"/>
+      <rect x="158" y="356" width="7" height="14" rx="2"/>
+      <rect x="1321" y="340" width="7" height="15" rx="2"/>
+      <rect x="1321" y="367" width="7" height="15" rx="2"/>
+      <rect x="1405" y="405" width="7" height="13" rx="2"/>
+    </g>
+    <path d="M323 0v468M768 0v468M1209 0v468" stroke="#07142d" stroke-width="37"/>
+  </g>
+  <path d="M45 0v472h1446V0" fill="none" stroke="#07142d" stroke-width="16"/>
+  <path d="M0 589h1536v435H0z" fill="url(#desk)"/>
+  <path d="M0 588h1536" stroke="#34546b" stroke-width="4"/>
+  <ellipse cx="768" cy="876" rx="650" ry="78" fill="#061126" opacity=".8"/>
+
+  <!-- Simple desk objects frame the laptop without drawing attention from it. -->
+  <g>
+    <path d="M65 528h109v126q-5 28-54 28t-55-28z" fill="#102841" stroke="#244b6b" stroke-width="4"/>
+    <path d="M67 546H43q-25 0-25 42t25 42h24" fill="none" stroke="#244b6b" stroke-width="12"/>
+    <ellipse cx="119" cy="528" rx="54" ry="10" fill="#244b6b"/>
+    <ellipse cx="119" cy="529" rx="43" ry="6" fill="#07142d"/>
+    <path d="M1323 652h213v39h-213q-13-20 0-39z" fill="#102841"/>
+    <path d="M1359 621h177v29h-177q-12-15 0-29z" fill="#244b6b"/>
+    <path d="M1366 630h170M1332 666h204" stroke="#456980" stroke-width="3" opacity=".6"/>
+  </g>
+
+  <!-- The live HTML monitor is aligned exactly to x401, y158, w734, h422. -->
+  <rect x="346" y="118" width="846" height="533" rx="20" fill="url(#bezel)" stroke="#173953" stroke-width="6"/>
+  <path d="M367 129h804" stroke="#799ab7" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <rect x="389" y="146" width="758" height="446" rx="6" fill="#10223b"/>
+  <rect x="401" y="158" width="734" height="422" fill="url(#glass)"/>
+  <circle cx="769" cy="136" r="3.5" fill="#152d45"/>
+  <path d="M441 629h76v30h-76zm556 0h76v30h-76z" fill="#193b57"/>
+  <circle cx="1122" cy="618" r="5" fill="#8ed6b1"/>
+  <path d="M348 650h842l194 212q9 12-7 21H160q-16-9-7-21z" fill="url(#base)" stroke="#193b57" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M155 864h1229v22q-3 25-30 25H182q-26 0-27-25z" fill="#244b6b" stroke="#193b57" stroke-width="4"/>
+  <path d="M165 870h1205" stroke="#789ab7" stroke-width="4" opacity=".6"/>
+  <path d="M383 669h770l79 112H305z" fill="#173953"/>
+  <g transform="matrix(1 0 -.28 .8 387 668)">
+    <rect width="782" height="120" rx="5" fill="url(#keys)"/>
+  </g>
+  <path d="M511 754h402l15 23H495z" fill="#9bb4c9"/>
+  <path d="M620 796h296l19 47H601z" fill="#244b6b" stroke="#6d91b0" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M635 811h264" stroke="#345f81" stroke-width="2"/>
+
+  <!-- Soft silhouettes keep the original hands-at-the-keyboard composition. -->
+  <path d="M55 1024 220 858q26-30 50-21l54 22 30-50q13-21 31-11t9 32l-22 47 35-54q15-24 34-12t6 38l-24 52 20-32q12-18 29-10t10 28l-24 73q-9 27-34 42l-42 22z" fill="#08172e"/>
+  <path d="m1481 1024-165-166q-26-30-50-21l-54 22-30-50q-13-21-31-11t-9 32l22 47-35-54q-15-24-34-12t-6 38l24 52-20-32q-12-18-29-10t-10 28l24 73q9 27 34 42l42 22z" fill="#08172e"/>
+  <path d="m255 850 53 26m944-26-53 26" stroke="#17344d" stroke-width="4" stroke-linecap="round"/>
+</svg>

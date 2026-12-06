@@ -15,7 +15,7 @@ export function mountScrollHero(host: HTMLElement, options: { registrationUrl: s
       <div class="intro-room" aria-hidden="true"><div class="intro-parallax-glow"></div></div>
       <div class="intro-zoom">
         <div class="intro-set">
-          <img class="intro-scene-image" src="/hero/pixel-laptop.png" width="1536" height="1024" fetchpriority="high" decoding="async" draggable="false" alt="Simplified pixel art of a blue laptop on a desk, with dark window blinds and two blocky hands at the keyboard.">
+          <img class="intro-scene-image" src="/hero/vector-laptop.svg" width="1536" height="1024" fetchpriority="high" decoding="async" draggable="false" alt="Vector illustration of a blue laptop on a desk in a softly lit navy room.">
           <div class="intro-monitor-screen" aria-hidden="true"></div>
         </div>
       </div>
@@ -38,11 +38,11 @@ export function mountScrollHero(host: HTMLElement, options: { registrationUrl: s
       </div>
       <section class="intro-poster" aria-labelledby="${prefix}-title" aria-hidden="true" inert>
         <div class="intro-poster-haze" aria-hidden="true"></div>
-        <div class="intro-poster-topline"><span>${siteContent.venueName}<br>${siteContent.venueLocation}</span></div>
-        <img class="intro-poster-city" src="/hero/retro-city.svg" width="1600" height="400" alt="" aria-hidden="true" draggable="false">
-        <h1 class="intro-poster-title" id="${prefix}-title"><span class="intro-poster-word">${siteContent.eventName}</span><span class="intro-poster-year">${siteContent.eventYear}</span></h1>
+        <div class="intro-poster-topline"><span class="intro-poster-venue">${siteContent.venueName}</span><span class="intro-poster-location">${siteContent.venueLocation}</span></div>
+        <img class="intro-poster-city" src="/hero/cleveland-skyline.svg" width="1600" height="460" alt="" aria-hidden="true" draggable="false">
+        <h1 class="intro-poster-title" id="${prefix}-title" aria-label="${siteContent.eventName} ${siteContent.eventYear}"><span class="intro-poster-word">${siteContent.eventName}</span><span class="intro-poster-year">${siteContent.eventYear}</span></h1>
         <p class="intro-poster-tagline">${siteContent.heroDateLabel}</p>
-        <div class="intro-poster-actions"><a class="intro-start" target="_blank" rel="noopener noreferrer" aria-label="Apply to ${siteContent.eventName} (opens in a new tab)">[ APPLY ]</a></div>
+        <div class="intro-poster-actions"><a class="intro-start" target="_blank" rel="noopener noreferrer" aria-label="Apply to ${siteContent.eventName} (opens in a new tab)">APPLY</a></div>
       </section>
     </div>
   `

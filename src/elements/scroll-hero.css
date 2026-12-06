@@ -7,6 +7,7 @@
   height: 500svh;
   background: #07142d;
   color: #fff;
+  --intro-sans: 'Avenir Next', Avenir, 'Helvetica Now Display', Helvetica, Arial, sans-serif;
 }
 
 .scroll-hero-viewport {
@@ -40,7 +41,7 @@
   aspect-ratio: 3 / 2;
   transform: translate(-50%, -50%);
 }
-.intro-scene-image { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; user-select: none; }
+.intro-scene-image { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
 .intro-monitor-screen {
   position: absolute;
   top: var(--screen-top, 15.4%);
@@ -48,46 +49,38 @@
   width: var(--screen-width, 47.8%);
   height: var(--screen-height, 41.2%);
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 8px;
   background: #090b1a;
 }
-.intro-monitor-screen::before,
 .intro-monitor-screen::after {
   position: absolute;
-  inset: 0;
+  inset: -50%;
   content: '';
   pointer-events: none;
-}
-.intro-monitor-screen::before {
-  background: linear-gradient(transparent 0 46%, #92d8b812 46% 50%, #92d8b825 50% 51%, transparent 51%);
-  animation: intro-screen-sweep 4s steps(40, end) infinite;
+  background: radial-gradient(ellipse at 50% 50%, #92d8b81c, transparent 60%);
+  animation: intro-screen-glow 5s ease-in-out infinite alternate;
   animation-play-state: var(--intro-screen-play-state, running);
 }
-.intro-monitor-screen::after {
-  background: repeating-linear-gradient(0deg, transparent 0 5px, #92d8b81f 5px 6px);
-  animation: intro-screen-lines 1.2s steps(12, end) infinite;
-  animation-play-state: var(--intro-screen-play-state, running);
-}
-
-@keyframes intro-screen-lines { to { background-position: 0 12px; } }
-@keyframes intro-screen-sweep { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@keyframes intro-screen-glow { from { opacity: .3; transform: translateY(-8%); } to { opacity: .9; transform: translateY(8%); } }
 
 .intro-sleep-ui { z-index: 5; pointer-events: none; }
 .intro-scroll-cue {
   position: absolute;
-  bottom: 48px;
+  bottom: 42px;
   left: 50%;
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   color: #dcf4e7;
-  font: 400 28px/1 'Computer Says No', 'Courier New', monospace;
+  font: 500 15px/1.4 var(--intro-sans);
   text-align: center;
+  letter-spacing: .03em;
   white-space: nowrap;
   transform: translateX(-50%);
 }
 .intro-scroll-cue > span { display: block; }
+.intro-scroll-cue > span:last-child { font-size: 24px; }
 
 .intro-loader {
   z-index: 3;
@@ -97,80 +90,110 @@
   opacity: 0;
   pointer-events: none;
 }
-.intro-loader-center {
-  display: grid;
-  justify-items: center;
-  width: min(84vw, 560px);
-  padding-block: 32px;
-  text-align: center;
-}
-.intro-boot-mark { display: block; width: 144px; height: 100px; margin-bottom: 26px; }
-.intro-loader-kicker { margin: 0 0 10px; color: #c9c6bd; font: 400 28px/1 'Computer Says No', 'Courier New', monospace; letter-spacing: .14em; }
-.intro-loader-title { color: #f9f8ed; font: 700 clamp(40px, 5.2vw, 76px)/1 'Helvetica Now Display', Helvetica, Arial, sans-serif; letter-spacing: -.04em; }
-.intro-loader-year { display: inline-block; margin-left: .12em; color: #f6973e; font-size: .52em; line-height: 1.2; vertical-align: top; }
-.intro-loader-meter { width: min(100%, 190px); height: 20px; margin-top: 44px; padding: 3px; overflow: hidden; border: 2px solid #a0a0a0; border-radius: 4px; background: #050505; }
-.intro-loader-fill { width: 0; height: 100%; background: repeating-linear-gradient(90deg, transparent 0 8px, #050505 8px 10px), linear-gradient(#6a8bff, #293bdb); }
-.intro-loader-copy { margin: 17px 0 0; color: #c9c6bd; font: 400 24px/1.1 'Computer Says No', 'Courier New', monospace; }
+.intro-loader-center { display: grid; justify-items: center; width: min(84vw, 560px); padding-block: 32px; text-align: center; }
+.intro-boot-mark { display: block; width: 128px; height: 88px; margin-bottom: 26px; }
+.intro-loader-kicker { margin: 0 0 12px; color: #c9c6bd; font: italic 26px/1.2 Georgia, 'Times New Roman', serif; }
+.intro-loader-title { color: #f9f8ed; font: 700 clamp(36px, 5.2vw, 68px)/1.1 var(--intro-sans); letter-spacing: -.04em; }
+.intro-loader-year { display: inline-block; margin-left: .25em; color: #f6973e; font: italic .55em/1.2 Georgia, 'Times New Roman', serif; vertical-align: top; }
+.intro-loader-meter { width: min(100%, 190px); height: 8px; margin-top: 38px; overflow: hidden; border: 1px solid #a0a0a0; border-radius: 999px; background: #050505; }
+.intro-loader-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #293bdb, #6a8bff); }
+.intro-loader-copy { margin: 17px 0 0; color: #c9c6bd; font: 400 15px/1.5 var(--intro-sans); }
 
 .intro-poster {
   z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 148px 4vw 96px;
+  justify-content: flex-start;
+  padding: clamp(190px, 22svh, 250px) 4vw 0;
   overflow: hidden;
   background: #0b64c6;
   color: #fffbe7;
   opacity: 0;
   pointer-events: none;
 }
-.intro-poster-haze { position: absolute; inset: 0; z-index: 0; background: repeating-radial-gradient(ellipse at 80% -30%, transparent 0 44px, #b2ddff26 45px 47px, transparent 48px 88px); pointer-events: none; }
+.intro-poster-haze {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 70%, #2d8ed34d, transparent 70%);
+  pointer-events: none;
+}
+.intro-poster-haze::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: repeating-radial-gradient(circle at calc(100% - 150px) 70px, transparent 0 122px, #b2ddff40 123px 125px);
+}
 .intro-poster-topline {
   position: absolute;
-  top: 86px;
-  right: 4vw;
-  left: 4vw;
+  top: 94px;
+  right: 5vw;
+  left: 5vw;
   z-index: 2;
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font: 400 clamp(18px, 2vw, 25px)/1.25 'Computer Says No', 'Courier New', monospace;
-  letter-spacing: .08em;
+  flex-direction: column;
+  gap: 2px;
 }
-.intro-poster-city { position: absolute; right: 0; bottom: 0; left: 0; z-index: 0; display: block; width: 100%; height: 42%; object-fit: cover; object-position: center bottom; pointer-events: none; }
+.intro-poster-venue,
+.intro-poster-location { font: 400 13px/1.3 var(--intro-sans); letter-spacing: .08em; }
+.intro-poster-venue { font-weight: 500; text-transform: uppercase; }
+.intro-poster-city {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  z-index: 0;
+  display: block;
+  width: 120%;
+  height: auto;
+  pointer-events: none;
+}
 .intro-poster-title {
   position: relative;
   z-index: 1;
   width: 100%;
   margin: 0;
   color: #fffbe7;
-  font: 400 clamp(88px, min(28vw, 36svh), 390px)/.66 'Architype Fodor', 'Helvetica Now Display', sans-serif;
-  letter-spacing: -.025em;
+  font: 700 clamp(72px, min(18.3vw, 27svh), 290px)/1 'Helvetica Now Display', Helvetica, Arial, sans-serif;
+  letter-spacing: -.055em;
   text-align: center;
-  text-shadow: 1px 1px #063564, 2px 2px #063564, 3px 3px #063564, 4px 4px #063564, 5px 5px #063564, 6px 6px #063564, 7px 7px #063564, 8px 8px #063564, 9px 9px #063564, 10px 10px #063564, 11px 11px #063564, 12px 12px #032348;
+  text-shadow: 1px 1px #c9deeb, 2px 2px #063564, 3px 3px #063564, 4px 4px #063564, 5px 5px #063564, 6px 6px #063564, 7px 7px #063564, 8px 8px #063564, 9px 9px #063564, 10px 10px #063564, 11px 11px #032348, 12px 12px #032348;
 }
-.intro-poster-word,
-.intro-poster-year { display: block; white-space: nowrap; }
-.intro-poster-year { margin-top: .08em; font-size: .76em; }
-.intro-poster-tagline { position: relative; z-index: 1; margin: 30px 0 22px; font: 400 clamp(24px, 3vw, 34px)/1 'Computer Says No', 'Courier New', monospace; text-align: center; }
+.intro-poster-word, .intro-poster-year { display: block; white-space: nowrap; }
+.intro-poster-word { position: relative; transform: rotate(-2deg); }
+.intro-poster-word::before,
+.intro-poster-word::after {
+  position: absolute;
+  content: '';
+  width: .16em;
+  height: .22em;
+  background: #ffdf58;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  pointer-events: none;
+}
+.intro-poster-word::before { left: 3%; top: -.24em; transform: rotate(-12deg); }
+.intro-poster-word::after { right: 3%; bottom: -.1em; transform: rotate(12deg) scale(.7); }
+.intro-poster-year { margin-top: 12px; font: 500 clamp(28px, 3.6vw, 48px)/1.2 var(--intro-sans); letter-spacing: .2em; text-indent: .2em; text-shadow: 1px 1px #063564, 2px 2px #032348; }
+.intro-poster-tagline { position: relative; z-index: 1; margin: 22px 0 20px; font: 400 20px/1.5 var(--intro-sans); text-align: center; }
 .intro-poster-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
 .intro-start {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 8px 24px;
-  border: 2px solid #05264f;
-  border-radius: 0;
-  font: 400 28px/1 'Computer Says No', 'Courier New', monospace;
+  padding: 12px 28px;
+  border: 1px solid #05264f;
+  border-radius: 999px;
+  background: #ffdf58;
+  box-shadow: 0 4px 0 #05264f;
+  color: #05264f;
+  font: 600 15px/1.3 var(--intro-sans);
+  letter-spacing: .12em;
   text-decoration: none;
-  text-align: center;
+  transition: background 160ms ease, box-shadow 160ms ease;
 }
-.intro-start { background: #ffdf58; box-shadow: 4px 4px #05264f; color: #05264f; letter-spacing: .1em; }
-.intro-start:hover { background: #fff09a; }
+.intro-start:hover { background: #fff09a; box-shadow: 0 6px 0 #05264f; }
 .scroll-hero :is(a, button):focus-visible { outline: 2px solid #fffbe7; outline-offset: 6px; }
-
 html.intro-running .floating-nav { visibility: hidden; opacity: 0; pointer-events: none; }
 
 @media (min-aspect-ratio: 2 / 1) {
@@ -178,55 +201,63 @@ html.intro-running .floating-nav { visibility: hidden; opacity: 0; pointer-event
 }
 
 @media (max-width: 640px) {
-  .intro-scroll-cue { bottom: 64px; font-size: 26px; }
-  .intro-boot-mark { width: 116px; height: 80px; margin-bottom: 20px; }
-  .intro-loader-title { font-size: clamp(36px, 8vw, 48px); }
-  .intro-loader-kicker { font-size: 24px; }
-  .intro-loader-meter { margin-top: 32px; }
-  .intro-loader-copy { font-size: 22px; }
-  .intro-poster { padding: 180px 4vw 120px; }
-  .intro-poster-topline { top: 128px; gap: 12px; font-size: 18px; letter-spacing: .03em; }
-  .intro-poster-title { font-size: 28vw; text-shadow: 1px 1px #063564, 2px 2px #063564, 3px 3px #063564, 4px 4px #063564, 5px 5px #063564, 6px 6px #032348; }
-  .intro-poster-tagline { margin-top: 26px; font-size: 25px; }
-  .intro-poster-city { height: 34%; }
-  .intro-start { min-height: 46px; padding: 8px 18px; font-size: 26px; }
+  .intro-scroll-cue { bottom: 56px; font-size: 14px; }
+  .intro-boot-mark { width: 108px; height: 74px; }
+  .intro-poster { padding-top: max(200px, 25svh); }
+  .intro-poster-topline { top: 134px; left: 6vw; right: 6vw; }
+  .intro-poster-venue, .intro-poster-location { font-size: 10px; letter-spacing: .06em; }
+  .intro-poster-title { font-size: 18vw; text-shadow: 1px 1px #c9deeb, 2px 2px #063564, 3px 3px #063564, 4px 4px #063564, 5px 5px #063564, 6px 6px #063564, 7px 7px #032348; }
+  .intro-poster-word::before { left: 5%; top: -.45em; }
+  .intro-poster-word::after { right: 5%; bottom: -.2em; }
+  .intro-poster-year { font-size: 32px; }
+  .intro-poster-tagline { margin-top: 20px; font-size: 18px; }
+  .intro-poster-city { left: 50%; width: 1150px; height: auto; margin-left: -575px; }
 }
 
-@media (min-width: 641px) and (max-height: 650px) {
-  .intro-poster { padding-block: 124px 40px; }
-  .intro-poster-title { font-size: min(26vw, 32svh); }
-  .intro-poster-tagline { margin: 20px 0 16px; font-size: 28px; }
+@media (max-width: 360px) {
+  .intro-poster-city { width: 850px; margin-left: -425px; }
 }
 
-@media (max-height: 500px) {
-  .intro-poster { padding-block: 84px 24px; }
-  .intro-poster-title { font-size: min(23vw, 28svh); line-height: .66; }
-  .intro-poster-year { font-size: .65em; }
-  .intro-poster-tagline { margin: 18px 0 14px; font-size: 23px; }
-  .intro-poster-topline { top: 78px; font-size: 18px; }
-  .intro-start { min-height: 44px; padding-block: 5px; font-size: 24px; }
+@media (max-height: 650px) {
+  .intro-poster { padding-top: 122px; }
+  .intro-poster-topline { top: 72px; }
+  .intro-poster-venue, .intro-poster-location { font-size: 10px; }
+  .intro-poster-title { font-size: min(18vw, 18svh); }
+  .intro-poster-year { font-size: 24px; margin-top: 8px; }
+  .intro-poster-tagline { margin: 12px 0 14px; font-size: 18px; }
+  .intro-start { min-height: 44px; padding-block: 10px; }
+  .intro-poster-city { left: 0; width: 100%; height: 36%; margin-left: 0; object-fit: contain; object-position: center bottom; }
+}
+
+@media (max-height: 600px) {
+  .intro-poster-topline { display: none; }
+  .intro-poster { padding-top: 105px; }
   .intro-scroll-cue { bottom: 28px; }
-  .intro-boot-mark { width: 90px; height: 62px; margin-bottom: 14px; }
-  .intro-loader-title { font-size: 40px; }
-  .intro-loader-kicker { margin-bottom: 6px; font-size: 22px; }
-  .intro-loader-meter { margin-top: 20px; }
-  .intro-loader-copy { margin-top: 12px; font-size: 21px; }
+  .intro-boot-mark { width: 90px; height: 62px; margin-bottom: 18px; }
+  .intro-loader-meter { margin-top: 24px; }
 }
 
-@media (max-width: 640px) and (max-height: 500px) {
-  .intro-poster { padding-block: 136px 8px; }
-  .intro-poster-topline { top: 128px; }
-  .intro-poster-title { font-size: min(28vw, 20svh); }
-  .intro-poster-tagline { margin-block: 12px; font-size: 21px; }
+@media (max-width: 640px) and (max-height: 650px) {
+  .intro-poster { padding-top: 150px; }
+  .intro-poster-topline { display: none; }
+}
+
+@media (max-height: 400px) {
+  .intro-poster { padding-top: 88px; }
+  .intro-poster-title { font-size: min(18vw, 16svh); }
+  .intro-poster-year { font-size: 20px; }
+  .intro-poster-tagline { margin: 10px 0; font-size: 16px; }
+  .intro-start { min-height: 42px; padding-block: 8px; }
+}
+
+@media (max-width: 640px) and (max-height: 400px) {
+  .intro-poster { padding-top: 124px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-monitor-screen::before,
   .intro-monitor-screen::after { animation: none; }
   .scroll-hero { height: 100vh; height: 100svh; }
-  .intro-room,
-  .intro-zoom,
-  .intro-sleep-ui,
-  .intro-loader { display: none; }
+  .intro-room, .intro-zoom, .intro-sleep-ui, .intro-loader { display: none; }
   .intro-poster { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+  .intro-start { transition: none; }
 }

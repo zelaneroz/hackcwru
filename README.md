@@ -1,6 +1,6 @@
 # HackCWRU 2027
 
-A TypeScript and Vite site with a pixel-laptop opening, a blue event poster, music-backed tracks, an animated landscape behind Schedule/FAQ/Sponsors, and a team footer with member profiles.
+A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, music-backed tracks, an animated landscape behind Schedule/FAQ/Sponsors, and a team footer with member profiles.
 
 ## Run and build
 
@@ -137,7 +137,7 @@ UI code and matching CSS live together in `src/elements/`:
 
 [src/shared/site.css](src/shared/site.css) and [src/shared/retro.css](src/shared/retro.css) contain shared defaults and font declarations. Local fonts live in `public/fonts/`.
 
-The homepage scroll sequence spans `500svh`: laptop, screen zoom/loading, then the blue event poster. Reduced motion displays the poster directly in `100svh`. Screen-overlay alignment is controlled in `scroll-hero.css`; keep it aligned if replacing the laptop image.
+The homepage scroll sequence spans `500svh`: laptop, screen zoom/loading, then the blue event poster. Reduced motion displays the poster directly in `100svh`. The active illustrations are `public/hero/vector-laptop.svg` and `public/hero/cleveland-skyline.svg`. The skyline uses Cleveland-inspired Key Tower, 200 Public Square, and Terminal Tower silhouettes in the existing blue palette. Bold sans-serif title lettering has a beveled navy shadow, with compact sans-serif venue/location text and an uppercase APPLY button. Screen-overlay alignment is controlled in `scroll-hero.css`; keep its opening at x401, y158, width734, height422 within the 1536×1024 laptop illustration.
 
 The About illustration pairs a smooth vector Lake Erie sunset with four illustrated vector boats. One responsive SVG extends behind the About copy so the description and lake share a continuous sunset sky. `about.ts` draws the sunset, reflections, water, and small wooden landing; `about-boats.ts` draws the smooth boat silhouettes carrying hacker, prize, project, and institution statistics. The corner landing holds a curved Lake Erie sign with serif lettering. A ResizeObserver keeps the shared sky aligned as the description wraps or fonts load. Edit `aboutStats` in `src/data/site-data.ts` to update totals; unconfirmed values can remain TBA. The enlarged sailboat holds the prize total, and the rowboat carries the institution total. Boat values and lowercase labels use the same italic serif font as the Lake Erie sign. Boats and subtle water lines animate only while visible and motion is allowed. The scene rearranges for mobile. Schedule, FAQ, and Sponsors share one sticky landscape; only its cloud and foreground-grass layers move. Their motion pauses offscreen, on an inactive page, and with reduced motion enabled. Pixel edges join Tracks to the landscape and the landscape to the white team footer.
 
@@ -145,6 +145,6 @@ The About illustration pairs a smooth vector Lake Erie sunset with four illustra
 
 A file at `public/team/zelan.png` is served as `/team/zelan.png`. Use the URL form in data and HTML; do not include `public/`. Paths and filename casing must match, including names such as `khang.PNG`. Fonts use the same rule, with `/fonts/...` URLs.
 
-The retained `public/hero/pixel-laptop.png` and `public/backgrounds/pixel-bliss-clear.png`, `public/backgrounds/pixel-clouds.png`, and `public/backgrounds/pixel-grass.png` were generated with the built-in imagegen tool from the user's visual direction. The laptop contains a blank display for the live HTML screen. The pixel city, track illustrations, and transition edges are code-native SVG artwork.
+The active laptop, Cleveland skyline, track illustrations, and transition edges are code-native SVG artwork. The retained `public/hero/pixel-laptop.png` and `public/backgrounds/pixel-bliss-clear.png`, `public/backgrounds/pixel-clouds.png`, and `public/backgrounds/pixel-grass.png` were generated with the built-in imagegen tool from the user's earlier visual direction. The active vector laptop contains a blank display for the live HTML screen.
 
 After visual or content changes, run the build and check a narrow mobile viewport, keyboard navigation, the intro in both scroll directions, media controls, member dialogs, and the backup route.
