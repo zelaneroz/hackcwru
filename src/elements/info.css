@@ -79,7 +79,7 @@
 .about-boat-position--prizes .about-boat { animation-delay: -3s; animation-duration: 13s; }
 .about-boat-position--projects .about-boat { animation-delay: -6s; }
 .about-boat-position--institutions .about-boat { animation-delay: -2s; animation-duration: 12s; }
-.about-water { animation: about-water-ripple 7s steps(6, end) infinite alternate; animation-play-state: paused; }
+.about-water { animation: about-water-ripple 7s ease-in-out infinite alternate; animation-play-state: paused; }
 .about-boardwalk[data-motion='active'] :is(.about-boat, .about-water) { animation-play-state: running; }
 
 .about-boat-position:focus-visible { outline: 2px dashed #fff6dd; outline-offset: 8px; }

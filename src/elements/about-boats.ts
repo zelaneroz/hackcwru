@@ -1,6 +1,6 @@
 import { aboutStats } from '../data/site-data'
 
-/** Smooth illustrated boats, kept separate from the pixel scenery around them. */
+/** Smooth illustrated boats, set against the smooth sunset scenery. */
 export function renderAboutBoats(): string {
   return `
     <g class="about-boat-position about-boat-position--hackers"><g class="about-boat" shape-rendering="geometricPrecision" stroke-linejoin="round" stroke-linecap="round">

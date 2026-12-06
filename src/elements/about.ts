@@ -1,68 +1,68 @@
 import { aboutStats } from '../data/site-data'
 import { renderAboutBoats } from './about-boats'
 
-/** Simple vector statistic boats set against a pixel-art Lake Erie sunset. */
+/** Simple vector statistic boats set against a smooth vector Lake Erie sunset. */
 export function mountAbout(host: HTMLElement): { destroy(): void } {
   const art = document.createElement('div')
   art.className = 'about-boardwalk'
   art.dataset.motion = 'paused'
   art.setAttribute('role', 'group')
-  art.setAttribute('aria-label', `Four boats on Lake Erie at sunset display HackCWRU statistics: ${aboutStats.hackers} hackers, ${aboutStats.prizes} in prizes, ${aboutStats.projects} projects built, and ${aboutStats.institutions} institutions represented. A pixel sunset reflects across the water beside a small wooden landing and Lake Erie sign.`)
+  art.setAttribute('aria-label', `Four boats on Lake Erie at sunset display HackCWRU statistics: ${aboutStats.hackers} hackers, ${aboutStats.prizes} in prizes, ${aboutStats.projects} projects built, and ${aboutStats.institutions} institutions represented. A sunset reflects across the water beside a small wooden landing and Lake Erie sign.`)
   art.innerHTML = `
     <svg class="about-boardwalk-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" role="group" aria-label="HackCWRU statistics" focusable="false">
       <defs>
         <linearGradient id="about-upper-sunset" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#cda3b8"/><stop offset=".24" stop-color="#cda3b8"/>
-          <stop offset=".24" stop-color="#dfadb2"/><stop offset=".5" stop-color="#dfadb2"/>
-          <stop offset=".5" stop-color="#edbaaf"/><stop offset=".76" stop-color="#edbaaf"/>
-          <stop offset=".76" stop-color="#f5c9ad"/>
+          <stop stop-color="#cda3b8"/>
+          <stop offset=".5" stop-color="#e5b2b0"/>
+          <stop offset="1" stop-color="#f5c9ad"/>
+        </linearGradient>
+        <linearGradient id="about-horizon-sky" x2="0" y2="1">
+          <stop stop-color="#f5c9ad"/><stop offset="1" stop-color="#e99b88"/>
+        </linearGradient>
+        <linearGradient id="about-lake-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="700">
+          <stop stop-color="#8eabbc"/><stop offset=".55" stop-color="#547d9f"/><stop offset="1" stop-color="#2d5e87"/>
         </linearGradient>
         <path id="about-sign-lettering" d="M-94 6Q0-10 94 6"/>
         <pattern id="about-sunset-ripples" width="272" height="112" patternUnits="userSpaceOnUse">
-          <path d="M12 24h28v4h28v-4h24m80 51h32v4h20M106 100h36" fill="none" stroke="#c8d9e4" stroke-width="3"/>
+          <path d="M12 24q20 5 40 0t40 0m80 51q26 5 52 0" fill="none" stroke="#c8d9e4" stroke-width="2" stroke-linecap="round"/>
         </pattern>
         <pattern id="about-sunset-planks" width="180" height="28" patternUnits="userSpaceOnUse">
           <rect width="180" height="28" fill="#d4aa8b"/>
           <path d="M0 1h180M90 0v28" stroke="#ac7b69" stroke-width="2"/>
         </pattern>
       </defs>
-      <g aria-hidden="true" class="about-pixel-scenery" shape-rendering="crispEdges">
-        <rect class="about-upper-sky" y="-400" width="1440" height="444" fill="url(#about-upper-sunset)"/>
+      <g aria-hidden="true" class="about-scenery" shape-rendering="geometricPrecision">
+        <rect class="about-upper-sky" y="-400" width="1440" height="400" fill="url(#about-upper-sunset)"/>
         <g class="about-high-clouds" fill="#f7d9c6" opacity=".55">
-          <path d="M1010 0h26v-14h44v-12h62v12h40V0h38v14h-210z"/>
-          <path d="M1270 60h32V46h50V36h58v10h30v28h-170z"/>
+          <path d="M1010 14q-12-24 15-29 10-30 39-19 21-27 48-5 31-11 45 17 40-8 63 36z"/>
+          <path d="M1270 74q-8-20 19-26 12-25 35-15 28-24 51 2 38-7 65 39z"/>
         </g>
-        <path d="M0 0h1440v44H0z" fill="#f5c9ad"/>
-        <path d="M0 44h1440v50H0z" fill="#efb398"/>
-        <path d="M0 94h1440v76H0z" fill="#e99b88"/>
+        <rect width="1440" height="170" fill="url(#about-horizon-sky)"/>
         <g class="about-sunset">
-          <path d="M966-24h108v12h24v18h18v24h12v58h-12v24h-18v18h-24v12H966v-12h-24v-18h-18V88h-12V30h12V6h18v-18h24z" fill="#ffe7a6"/>
-          <path d="M916 73h208v7H916zm8 23h192v9H924zm18 24h156v10H942z" fill="#f5bb8d"/>
+          <circle cx="1020" cy="60" r="106" fill="#ffe7a6"/>
         </g>
         <g class="about-sunset-clouds" fill="#ca8f96">
-          <path d="M130 46h32V32h50V22h70v10h58v14h46v12H130z"/>
-          <path d="M1170 65h38V51h68v-9h64v13h38v16h48v12h-256z"/>
+          <path d="M130 58q-12-18 22-25 10-24 38-18 24-26 51-7 27-8 46 15 36-7 50 13 34-4 49 22z"/>
+          <path d="M1170 83q-9-22 32-29 13-26 49-16 30-29 64-3 36-9 57 15 33-3 54 33z"/>
         </g>
-        <path d="M0 153h46v-11h40v11h54v-18h30v18h46v-8h54v17H0zM1200 151h45v-12h38v12h57v-20h29v20h71v12h-240z" fill="#8b8199"/>
+        <path d="M0 153q65-35 140-12t140 19H0zM1200 158q60-42 123-17t117 5v16h-240z" fill="#8b8199"/>
         <g class="about-lake-colors">
-          <path d="M0 0h1440v210H0z" fill="#7f9eb8"/>
-          <path d="M0 210h1440v220H0z" fill="#547d9f"/>
-          <path d="M0 430h1440v850H0z" fill="#2d5e87"/>
+          <rect width="1440" height="1280" fill="url(#about-lake-gradient)"/>
         </g>
-        <g class="about-sunset-reflection" fill="#efbd9f" opacity=".64">
-          <path d="M965 172h112v6H965zm-26 27h151v5H939zm34 29h124v7H973zm-58 33h184v6H915zm31 37h162v5H946zm-48 36h204v7H898zm41 43h186v6H939zm-66 51h240v7H873zm35 58h196v6H908zm-50 64h280v5H858z"/>
+        <g class="about-sunset-reflection" fill="none" stroke="#efbd9f" stroke-width="5" stroke-linecap="round" opacity=".5">
+          <path d="M971 174q50 4 100 0m-123 28q69 5 138 0m-115 28q61 4 122 0m-172 33q90 5 180 0m-152 35q80 5 160 0m-207 36q99 6 198 0m-165 43q90 5 180 0m-246 51q119 7 238 0m-204 58q98 6 196 0m-246 64q138 8 276 0"/>
         </g>
         <g class="about-water" opacity=".35">
           <rect class="about-ripples" x="-16" y="180" width="1480" height="1100" fill="url(#about-sunset-ripples)"/>
         </g>
-        <g class="about-sunset-gulls" fill="none" stroke="#8b667d" stroke-width="3">
-          <path d="M438 26v-5h8v-5h8v5h8v5m23 27v-4h6v-4h6v4h6v4"/>
+        <g class="about-sunset-gulls" fill="none" stroke="#8b667d" stroke-width="3" stroke-linecap="round">
+          <path d="M438 26q12-13 24 0m23 27q9-10 18 0"/>
         </g>
       </g>
 
       ${renderAboutBoats()}
 
-      <g aria-hidden="true" class="about-landing" shape-rendering="crispEdges">
+      <g aria-hidden="true" class="about-landing" shape-rendering="geometricPrecision">
         <path d="M-145 80h290v105h-290z" fill="url(#about-sunset-planks)"/>
         <path d="M-145 80h290v9h-290z" fill="#f0ceaa"/>
         <path d="M-51 9v84m104-84v84" stroke="#ac7b69" stroke-width="10"/>
@@ -104,7 +104,7 @@ export function mountAbout(host: HTMLElement): { destroy(): void } {
     scene.style.setProperty('--about-sky-height', `${skyHeight}px`)
     scene.setAttribute('viewBox', `0 ${-skyHeight} ${width} ${lakeHeight + skyHeight}`)
     sky.setAttribute('y', `${-skyHeight}`)
-    sky.setAttribute('height', `${skyHeight + 44}`)
+    sky.setAttribute('height', `${skyHeight}`)
   }
   function syncMotion() {
     if (destroyed) return
