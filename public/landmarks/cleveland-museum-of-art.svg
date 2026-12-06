@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1000 800" fill="none" role="img" aria-labelledby="museum-title museum-description">
+  <title id="museum-title">Cleveland Museum of Art</title>
+  <desc id="museum-description">A simple front-view vector illustration of the Cleveland Museum of Art. Its pale stone facade has a triangular pediment, four Ionic columns, and blue banners reading For the Benefit of and All the People Forever. A simplified bronze Thinker sits on a stone pedestal in front of the entrance. The background is transparent.</desc>
+  <defs>
+    <g id="museum-column">
+      <path d="M-20 28H20L23 252H-23Z" fill="#eeeade"/>
+      <path d="M13 28H20L23 252H14Z" fill="#c2c5b8"/>
+      <path d="M-14 31-16 247M-5 31-6 247M5 31 6 247M14 31 16 247" stroke="#d1d2c4" stroke-width="2"/>
+      <path d="M-28 8H28V22H-28Z" fill="#f3eee0"/>
+      <path d="M-23 22H23V32H-23Z" fill="#d7d8c9"/>
+      <path d="M-32 0H32V9H-32Z" fill="#e8e6d8"/>
+      <circle cx="-23" cy="17" r="10" fill="#eeeade" stroke="#c2c5b8" stroke-width="2"/>
+      <circle cx="23" cy="17" r="10" fill="#eeeade" stroke="#c2c5b8" stroke-width="2"/>
+      <path d="M-26 12q9-2 8 6-1 7-7 3-4-3 1-5m44-4q9-2 8 6-1 7-7 3-4-3 1-5" stroke="#b5bbaf" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M-25 252H25V262H-25ZM-30 262H30V271H-30ZM-34 271H34V280H-34Z" fill="#e8e6d8"/>
+      <path d="M-30 270H30" stroke="#c2c5b8" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- Long, low limestone wings. -->
+  <path d="M63 389H937V694H63Z" fill="#dedfd2"/>
+  <path d="M58 379H942V394H58Z" fill="#eeeadc"/>
+  <path d="M65 395H935V405H65Z" fill="#b9c0b4"/>
+  <path d="M63 414H937V426H63Z" fill="#e8e6d8"/>
+  <g stroke="#c8ccbf" stroke-width="2">
+    <path d="M63 449H937M63 487H937M63 525H937M63 563H937M63 601H937M63 639H937"/>
+    <path d="M143 426V449M223 449V487M102 487V525M183 525V563M103 563V601M224 601V639M817 426V449M896 449V487M776 487V525M856 525V563M777 563V601M896 601V639"/>
+  </g>
+  <path d="M63 679H937V705H63Z" fill="#b7c0b3"/>
+  <path d="M55 694H945V709H55Z" fill="#dddccd"/>
+
+  <!-- The dark blue banners balance the central portico. -->
+  <path d="M91 452H252V632Q171 641 91 632Z" fill="#244e63"/>
+  <path d="M91 452H104V635L91 632Z" fill="#345f72"/>
+  <path d="M748 452H909V632Q829 641 748 632Z" fill="#244e63"/>
+  <path d="M896 452H909V632L896 635Z" fill="#1c4055"/>
+  <path d="M86 451H257M743 451H914" stroke="#aab6aa" stroke-width="3"/>
+  <g fill="#f1f2e6" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" letter-spacing="2" text-anchor="middle">
+    <text x="172" y="498">FOR THE</text>
+    <text x="172" y="538">BENEFIT</text>
+    <text x="172" y="578">OF</text>
+    <text x="829" y="498">ALL THE</text>
+    <text x="829" y="538">PEOPLE</text>
+    <text x="829" y="578">FOREVER</text>
+  </g>
+
+  <!-- Projecting stone portico and the shaded wall behind its columns. -->
+  <path d="M264 359H736V685H264Z" fill="#e7e4d8"/>
+  <path d="M309 407H691V681H309Z" fill="#babfb1"/>
+  <path d="M325 426H675V446H325Z" fill="#aab1a3"/>
+  <g stroke="#aab1a3" stroke-width="2">
+    <path d="M325 476H675M325 516H675M325 556H675M325 596H675"/>
+    <path d="M395 446V476M500 476V516M605 446V476M395 516V556M605 516V556"/>
+  </g>
+  <path d="M370 570H431V680H370ZM569 570H630V680H569Z" fill="#909d91"/>
+  <path d="M379 578H422V680H379ZM578 578H621V680H578Z" fill="#344b4c"/>
+  <path d="M388 585V672M587 585V672" stroke="#657c76" stroke-width="3"/>
+  <path d="M264 405H309V681H264ZM691 405H736V681H691Z" fill="#eeeade"/>
+  <g stroke="#d4d6c8" stroke-width="2">
+    <path d="M264 448H309M264 491H309M264 534H309M264 577H309M264 620H309M691 448H736M691 491H736M691 534H736M691 577H736M691 620H736"/>
+  </g>
+
+  <!-- The triangular pediment and restrained classical cornices. -->
+  <path d="M250 337 500 188 750 337Z" fill="#d7d9cc"/>
+  <path d="M284 330 500 203 716 330Z" fill="#eeeade"/>
+  <path d="M500 203 716 330H500Z" fill="#e2e2d5"/>
+  <path d="M251 324 500 174 749 324 741 341 500 196 259 341Z" fill="#eeeadc"/>
+  <path d="M260 326 500 184 740 326" stroke="#b8c0b2" stroke-width="3"/>
+  <path d="M243 337H757L748 353H252Z" fill="#ede9db"/>
+  <path d="M253 354H747V366H253Z" fill="#b6bfb0"/>
+  <path d="M263 366H737V390H263Z" fill="#eeeade"/>
+  <path d="M250 392H750V404H250Z" fill="#d4d8c9"/>
+  <path d="M260 404H740V411H260Z" fill="#f3eee0"/>
+  <path d="M264 346H736" stroke="#c4cabb" stroke-width="4" stroke-dasharray="4 7"/>
+  <path d="M268 399H732" stroke="#aeb9a9" stroke-width="4" stroke-dasharray="3 8"/>
+
+  <!-- Simple acroterion silhouettes above the roof. -->
+  <path d="M482 183q-9-12 3-24 1-13 15-22 14 9 15 22 12 12 3 24Z" fill="#e8e6d8"/>
+  <path d="M500 147V177m-10-17 10 17 10-17" stroke="#b8c0b2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M251 325q-6-10 7-23 13 13 7 23Zm484 0q-6-10 7-23 13 13 7 23Z" fill="#e8e6d8"/>
+
+  <!-- Four Ionic columns, with one reusable, lightly fluted vector shape. -->
+  <use href="#museum-column" x="350" y="409"/>
+  <use href="#museum-column" x="450" y="409"/>
+  <use href="#museum-column" x="550" y="409"/>
+  <use href="#museum-column" x="650" y="409"/>
+
+  <!-- Broad entrance steps and low end piers. -->
+  <path d="M280 684H720V696H280ZM265 696H735V708H265ZM250 708H750V720H250ZM235 720H765V732H235ZM220 732H780V744H220Z" fill="#e8e6d8"/>
+  <path d="M280 696H720M265 708H735M250 720H750M235 732H765M220 744H780" stroke="#bcc5b6" stroke-width="2"/>
+  <path d="M61 674H108V740H61ZM892 674H939V740H892Z" fill="#e8e6d8"/>
+  <path d="M74 687H94V720H74ZM906 687H926V720H906Z" fill="#536360"/>
+  <path d="M108 684H235V740H108ZM765 684H892V740H765Z" fill="#d3d8c9"/>
+  <path d="M103 679H240V691H103ZM760 679H897V691H760Z" fill="#eeeadc"/>
+  <ellipse cx="500" cy="750" rx="453" ry="12" fill="#334c4320"/>
+  <path d="M53 740H947V748H53Z" fill="#c4ccbe"/>
+
+  <!-- An intentionally simplified bronze Thinker, head resting into one hand. -->
+  <g fill="#304846">
+    <path d="M481 563 504 545 537 553 550 593 541 623H465L470 586Z" fill="#405652"/>
+    <path d="M509 440q15-11 28 2 10 11 0 24l-12 10-18-9-8-9 7-7Z"/>
+    <path d="M522 466 537 467 539 488 517 494Z"/>
+    <path d="M532 480q25 3 27 31l-10 31-30 13q-27-3-33-26l-5-15 16-17 20-9Z"/>
+    <path d="M514 539q36-14 55 9 9 11-6 26l-22 16-24-12 17-18-27 1Z"/>
+    <path d="M504 545q-27-9-43 14l-14 23 16 9 27-22 23 2Z"/>
+    <path d="M464 579 455 617 435 628q-8 6 1 10l33-5 12-43Z"/>
+    <path d="M559 572q-5 22 10 43l12 7q5 7-6 9l-24-8-12-28-1-14Z"/>
+    <path d="M490 509q-24 19-20 44l15 8 12-29Z"/>
+    <path d="M538 488q-19 4-23-12l-5-10q-6-9-12-1-4 12 7 23l10 26q11 10 26-2Z" fill="#435c55"/>
+    <path d="M446 625H573V635H446Z"/>
+  </g>
+  <g stroke="#6e8074" stroke-width="3" stroke-linecap="round" opacity=".6">
+    <path d="M516 443q12-2 15 8M538 487q12 5 13 20M490 515l-11 26M521 544q24-8 36 9M470 565l-13 17M458 602l-4 15"/>
+  </g>
+
+  <!-- Pale stone plinth and its small bronze plaque. -->
+  <path d="M442 635H558V748H442Z" fill="#e9e9dc"/>
+  <path d="M542 635H558V748H542Z" fill="#c8d0c1"/>
+  <path d="M436 630H564V640H436Z" fill="#f1eee1"/>
+  <path d="M475 661H525V675H475Z" fill="#3e514d"/>
+  <path d="M450 696H466m55 23h12m-43 14h17" stroke="#d0d7c8" stroke-width="3" stroke-linecap="round"/>
+</svg>

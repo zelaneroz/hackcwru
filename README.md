@@ -1,6 +1,6 @@
 # HackCWRU 2027
 
-A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, music-backed tracks, an animated landscape behind Schedule/FAQ/Sponsors, and a team footer with member profiles.
+A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, a landmark track gallery, an animated landscape behind Schedule/FAQ/Sponsors, and a team footer with member profiles.
 
 ## Run and build
 
@@ -45,7 +45,7 @@ public/           Fonts, images, SVG artwork, and music
 | Apply destination | [src/data/site-data.ts](src/data/site-data.ts) | `registrationUrl` |
 | Calendar dates, events, and labels | [src/data/schedule-data.ts](src/data/schedule-data.ts) | `scheduleDays`, `scheduleContent` |
 | FAQ questions and answers | [src/data/faq-data.ts](src/data/faq-data.ts) | `faqContent.items` |
-| Track descriptions, prizes, art, and music | [src/data/tracks-data.ts](src/data/tracks-data.ts) | `hackTracks` |
+| Track descriptions, prizes, and landmarks | [src/data/tracks-data.ts](src/data/tracks-data.ts) | `hackTracks` |
 | Sponsor logos, sizes, and website links | [src/data/sponsors-data.ts](src/data/sponsors-data.ts) | `sponsors` |
 | Team members, bios, photos, and organization links | [src/data/team-data.ts](src/data/team-data.ts) | `teamMembers`, `teamContact` |
 | Browser title and search description | [index.html](index.html) | `<title>`, `name="description"` |
@@ -89,15 +89,15 @@ FAQ answers are plain text. Keep item IDs unique; blank lines separate paragraph
 
 ### Tracks and sponsors
 
-Each track provides `image`, `audio`, `bullets`, and `prizes`. The current `bullets` type requires one description string. An empty prizes array hides the Prizes heading. `audio.duration` is a fallback in seconds until media metadata loads.
+Each track provides `id`, `title`, `landmarkName`, `image`, `bullets`, and `prizes`. The gallery uses the first `bullets` string as its description and any remaining strings as a semantic bullet list. Decorative `✦` prefixes are removed only when rendering list items; the source copy remains editable. An empty prizes array hides the Prizes heading; populated entries render their award names and details.
 
-| Track | Artwork | Music |
+| Track | Landmark | Artwork |
 | --- | --- | --- |
-| Software | `/track-art/coffee.svg` | `/tracks/track1.m4a` |
-| Hardware | `/track-art/flower.svg` | `/tracks/track2.m4a` |
-| Special Track | `/track-art/planet.svg` | `/tracks/track3.m4a` |
+| Software | Rock & Roll Hall of Fame | `/landmarks/rock-and-roll-hall-of-fame.svg` |
+| Hardware | West Side Market | `/landmarks/west-side-market.svg` |
+| Challenges | Cleveland Museum of Art | `/landmarks/cleveland-museum-of-art.svg` |
 
-Track selection changes the artwork, information, and music. Playback starts silent, begins after interaction, and pauses when the section leaves view or the page becomes inactive.
+`mountTracksLandmarks` in `src/elements/tracks-landmarks.ts` builds the three landmark cards from `hackTracks`. Hover over a landmark, focus it with the keyboard, or tap it to reveal its track description, bullets, and any prizes. The same gallery appears on the active homepage and the backup route; `/tracks.html` continues to redirect to `/#tracks`. The landmark SVGs in `public/landmarks/` share a transparent background and a simple front-view illustration style.
 
 Sponsors use a responsive, borderless logo grid. Each entry requires `id`, `name`, `image`, and `size` (`small`, `medium`, or `large`); optional `url` makes the logo a link. Size controls the logo footprint, not a sponsorship tier. TekSafari currently uses `/sponsors/teksafari.png`; the other entries use `/sponsors/placeholder.svg`. A failed image displays the sponsor name.
 
@@ -127,7 +127,7 @@ UI code and matching CSS live together in `src/elements/`:
 | --- | --- |
 | Laptop opening, loader, and event poster | `scroll-hero.ts`, `scroll-hero.css`; pure calculations in `src/shared/scroll-hero-state.ts` |
 | About Lake Erie boardwalk | `about.ts`, `info.css`; statistics in `src/data/site-data.ts` |
-| Track music player | `tracks-player.ts`, `tracks-player.css` |
+| Landmark track gallery | `tracks-landmarks.ts`, `tracks-landmarks.css` |
 | Calendars | `schedule-calendars.ts`, `schedule-calendars.css` |
 | FAQ window | `faq.ts`, `faq.css` |
 | Sponsor grid | `sponsors-grid.ts`, `sponsors-grid.css` |
@@ -147,4 +147,4 @@ A file at `public/team/zelan.png` is served as `/team/zelan.png`. Use the URL fo
 
 The active laptop, Cleveland skyline, track illustrations, and transition edges are code-native SVG artwork. The retained `public/hero/pixel-laptop.png` and `public/backgrounds/pixel-bliss-clear.png`, `public/backgrounds/pixel-clouds.png`, and `public/backgrounds/pixel-grass.png` were generated with the built-in imagegen tool from the user's earlier visual direction. The active vector laptop contains a blank display for the live HTML screen.
 
-After visual or content changes, run the build and check a narrow mobile viewport, keyboard navigation, the intro in both scroll directions, media controls, member dialogs, and the backup route.
+After visual or content changes, run the build and check a narrow mobile viewport, keyboard navigation, the intro in both scroll directions, landmark hover/focus/tap reveals, member dialogs, and the backup route.

@@ -85,6 +85,7 @@ export function mountAbout(host: HTMLElement): { destroy(): void } {
 
   const scene = art.querySelector<SVGSVGElement>('svg')!
   const sky = art.querySelector<SVGRectElement>('.about-upper-sky')!
+  const lakeGradient = art.querySelector<SVGLinearGradientElement>('#about-lake-gradient')!
   const section = host.closest<HTMLElement>('.info-webcore')!
   const events = new AbortController()
   const { signal } = events
@@ -105,6 +106,8 @@ export function mountAbout(host: HTMLElement): { destroy(): void } {
     scene.setAttribute('viewBox', `0 ${-skyHeight} ${width} ${lakeHeight + skyHeight}`)
     sky.setAttribute('y', `${-skyHeight}`)
     sky.setAttribute('height', `${skyHeight}`)
+    // End in the same deep blue as the wave leading into Tracks at every viewport size.
+    lakeGradient.setAttribute('y2', `${lakeHeight - 158}`)
   }
   function syncMotion() {
     if (destroyed) return

@@ -1,9 +1,8 @@
 export interface HackTrack {
   id: string
-  filename: string
   title: string
+  landmarkName: string
   image: { src: string; alt: string }
-  audio: { src: string; duration: number }
   bullets: string[]
   prizes: { award: string; details: string }[]
 }
@@ -12,10 +11,9 @@ export interface HackTrack {
 export const hackTracks: HackTrack[] = [
   {
     id: 'software',
-    filename: 'software.txt',
     title: 'Software',
-    image: { src: '/track-art/coffee.svg', alt: 'Pixel art of a steaming coffee mug' },
-    audio: { src: '/tracks/track1.m4a', duration: 31.704 },
+    landmarkName: 'Rock & Roll Hall of Fame',
+    image: { src: '/landmarks/rock-and-roll-hall-of-fame.svg', alt: 'Vector illustration of the Rock & Roll Hall of Fame glass pyramid' },
     bullets: [
       'Develop intelligent agents, neural networks, or LLM-based solutions to solve modern problems.',
     ],
@@ -23,32 +21,28 @@ export const hackTracks: HackTrack[] = [
   },
   {
     id: 'hardware',
-    filename: 'hardware.txt',
     title: 'Hardware',
-    image: { src: '/track-art/flower.svg', alt: 'Pixel art of a flower' },
-    audio: { src: '/tracks/track2.m4a', duration: 31.227 },
+    landmarkName: 'West Side Market',
+    image: { src: '/landmarks/west-side-market.svg', alt: 'Vector illustration of West Side Market and its clock tower' },
     bullets: [
       'Build tools that make everyday life more accessible, inclusive, and independent.',
     ],
     prizes: [],
   },
-  {
-    id: 'socialimpact',
-    filename: 'socialimpact.txt',
-    title: 'Suprise Track',
-    image: { src: '/track-art/planet.svg', alt: 'Pixel art of a ringed planet' },
-    audio: { src: '/tracks/track3.m4a', duration: 39.142 },
-    bullets: [
-      'To be revealed during the opening ceremony!',
-    ],
-    prizes: [],
-  },
+  // {
+  //   id: 'socialimpact',
+  //   title: 'Suprise Track',
+  //   image: { src: '/track-art/planet.svg', alt: 'Pixel art of a ringed planet' },
+  //   bullets: [
+  //     'To be revealed during the opening ceremony!',
+  //   ],
+  //   prizes: [],
+  // },
   {
     id: 'special',
-    filename: 'special.txt',
     title: 'Challenges',
-    image: { src: '/track-art/challenges.svg', alt: 'Pixel art of a trophy' },
-    audio: { src: '/tracks/track3.m4a', duration: 39.142 },
+    landmarkName: 'Cleveland Museum of Art',
+    image: { src: '/landmarks/cleveland-museum-of-art.svg', alt: 'Vector illustration of the Cleveland Museum of Art columned facade' },
     bullets: [
       'Projects from either the software or hardware track may be considered for the following special prizes & challenges:',
       '✦ Cybersecurity Challenge',

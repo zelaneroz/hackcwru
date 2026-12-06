@@ -1,0 +1,206 @@
+#tracks.world-section {
+  --tracks-wave-height: clamp(160px, 17.5vw, 280px);
+  isolation: isolate;
+  background: #e7eee5;
+  color: #214c48;
+}
+
+.tracks-landmarks-stage {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--tracks-wave-height) + 64px) clamp(20px, 5vw, 80px) 92px;
+  background:
+    radial-gradient(ellipse at 0 100%, #cedfc999, transparent 60%),
+    repeating-radial-gradient(ellipse at 105% -25%, transparent 0 100px, #ffffff47 102px 105px, transparent 107px 180px);
+}
+
+.tracks-landmarks-stage::before {
+  position: absolute;
+  inset: -1px 0 auto;
+  z-index: 0;
+  height: calc(var(--tracks-wave-height) + 1px);
+  content: '';
+  background: url('/landmarks/waterfront-transition.svg') no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+.tracks-landmarks {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin-inline: auto;
+  font-family: 'Avenir Next', Avenir, 'Helvetica Now Display', Helvetica, Arial, sans-serif;
+}
+
+.tracks-landmarks-header { margin-bottom: 42px; text-align: center; }
+.tracks-landmarks-header h2 {
+  margin: 0;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.tracks-landmarks-header p { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #537269; }
+.tracks-landmarks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 36px); }
+.landmark-card { min-width: 0; --card-sky: #d6e5e8; }
+.landmark-card[data-track-id='hardware'] { --card-sky: #eddbbe; }
+.landmark-card[data-track-id='special'] { --card-sky: #d9e1d0; }
+
+.landmark-card-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  min-height: 480px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #295c4f33;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--card-sky), #faf6e9);
+  box-shadow: 0 7px 0 #214c480d;
+  transition: box-shadow 220ms ease, translate 220ms ease;
+}
+.landmark-card-visual::before {
+  position: absolute;
+  top: 11%;
+  left: 17%;
+  width: 66%;
+  aspect-ratio: 1;
+  content: '';
+  border-radius: 50%;
+  background: #fffcf185;
+}
+.landmark-card-trigger {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.landmark-card-image {
+  position: absolute;
+  bottom: 8%;
+  left: -4%;
+  display: block;
+  width: 108%;
+  height: auto;
+  user-select: none;
+  transition: transform 350ms ease, filter 250ms ease;
+}
+.landmark-card-number {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font: 500 13px/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: .1em;
+}
+.landmark-card-cue {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #214c4840;
+  border-radius: 50%;
+  background: #fff9;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.landmark-card-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.landmark-card-title {
+  margin: 22px 0 6px;
+  font: italic 34px/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.025em;
+  text-align: center;
+}
+.landmark-card-place { margin: 0; color: #537269; font-size: 13px; line-height: 1.5; text-align: center; }
+
+.landmark-card-details {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 58px 28px 30px;
+  overflow: auto;
+  border-radius: inherit;
+  background: linear-gradient(155deg, #123d49ef, #153e39f5);
+  color: #fff9e8;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, visibility 200ms ease;
+  cursor: pointer;
+  scrollbar-width: thin;
+}
+.landmark-card-details-inner { width: 100%; min-width: 0; max-height: 100%; overflow-wrap: anywhere; }
+.landmark-card-details:focus-visible { outline: 2px solid #fff9e8; outline-offset: -8px; }
+.landmark-card-details h4 { margin: 0 0 18px; font: italic 34px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; }
+.landmark-card-description { margin: 0; font-size: 16px; line-height: 1.55; }
+.landmark-card-details ul { margin: 20px 0 0; padding-left: 20px; }
+.landmark-card-details li { padding-left: 3px; font-size: 15px; line-height: 1.5; }
+.landmark-card-details li + li { margin-top: 7px; }
+.landmark-card-details li::marker { color: #e7d09e; }
+.landmark-card-details h5 { margin: 20px 0 12px; font-size: 18px; }
+.landmark-card-details dl { margin: 0; font-size: 15px; line-height: 1.5; }
+.landmark-card-details dt { font-weight: 700; }
+.landmark-card-details dd { margin: 4px 0 14px; }
+.landmark-card[data-expanded='true'] .landmark-card-details { opacity: 1; visibility: visible; pointer-events: auto; }
+.landmark-card[data-expanded='true'] .landmark-card-image { transform: scale(1.025); filter: saturate(.7); }
+.landmark-card[data-expanded='true'] .landmark-card-cue { color: #fff9e8; border-color: #fff9e86b; background: transparent; }
+.landmark-card[data-expanded='true'] .landmark-card-number { color: #fff9e8b3; }
+.landmark-card:focus-within .landmark-card-visual { outline: 3px solid #0b64c6; outline-offset: 5px; }
+.landmark-card-trigger:focus { outline: none; }
+@media (hover: hover) {
+  .landmark-card:hover .landmark-card-visual { translate: 0 -5px; box-shadow: 0 14px 22px #214c481a; }
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .tracks-landmarks-stage { padding-inline: 24px; }
+  .tracks-landmarks-grid { gap: 18px; }
+  .landmark-card-visual { min-height: 520px; }
+  .landmark-card-details { padding-inline: 20px; }
+  .landmark-card-details h4 { font-size: 29px; }
+  .landmark-card-description { font-size: 15px; }
+  .landmark-card-details li { font-size: 14px; }
+}
+
+@media (max-width: 760px) {
+  #tracks.world-section { --tracks-wave-height: 160px; }
+  .tracks-landmarks-stage { padding: calc(var(--tracks-wave-height) + 80px) 24px 80px; }
+  .tracks-landmarks-header { margin-bottom: 32px; }
+  .tracks-landmarks-grid { grid-template-columns: minmax(0, 460px); justify-content: center; gap: 40px; }
+  .landmark-card-visual { min-height: 480px; }
+  .landmark-card-title { margin-top: 20px; }
+}
+@media (max-width: 360px) {
+  .tracks-landmarks-stage { padding-inline: 16px; }
+  .landmark-card-visual { min-height: 520px; }
+  .landmark-card-details { padding-inline: 22px; }
+  .landmark-card-description { font-size: 15px; }
+  .landmark-card-details li { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landmark-card-visual, .landmark-card-image, .landmark-card-details, .landmark-card-cue { transition: none; }
+  .landmark-card:hover .landmark-card-visual { translate: none; }
+}

@@ -1,8 +1,4 @@
-/* The backup keeps its white edge; the active page joins directly to Bliss. */
-.world-scroll-container:has(> .bliss-chapter) > #tracks::after {
-  display: none;
-}
-
+/* The landmark gallery softly joins the shared landscape. */
 .world-scroll-container > #tracks + .bliss-chapter::before {
   content: '';
   position: absolute;
@@ -11,7 +7,7 @@
   left: 0;
   z-index: 2;
   height: 64px;
-  background: url('/tracks/pixel-edge-bliss.svg') no-repeat center top / cover;
+  background: linear-gradient(#e7eee5, #e7eee500);
   pointer-events: none;
 }
 

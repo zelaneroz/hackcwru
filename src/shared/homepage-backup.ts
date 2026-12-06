@@ -1,5 +1,5 @@
 import { mountFloatingNav } from '../elements/floating-nav'
-import { mountTracksPlayer } from '../elements/tracks-player'
+import { mountTracksLandmarks } from '../elements/tracks-landmarks'
 import { mountScheduleCalendars } from '../elements/schedule-calendars'
 import { mountFAQ } from '../elements/faq'
 import { mountSponsorsGrid } from '../elements/sponsors-grid'
@@ -65,7 +65,7 @@ const navigation = mountFloatingNav(app, {
   world: app,
   registrationUrl,
 })
-const trackSelector = mountTracksPlayer(app.querySelector<HTMLElement>('#tracks')!)
+const trackGallery = mountTracksLandmarks(app.querySelector<HTMLElement>('#tracks')!)
 const calendars = mountScheduleCalendars(app.querySelector<HTMLElement>('#schedule')!)
 const faq = mountFAQ(app.querySelector<HTMLElement>('#faq')!)
 const sponsorsGrid = mountSponsorsGrid(app.querySelector<HTMLElement>('#sponsors')!)
@@ -77,6 +77,6 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   sponsorsGrid.destroy()
   faq.destroy()
   calendars.destroy()
-  trackSelector.destroy()
+  trackGallery.destroy()
   navigation.destroy()
 })

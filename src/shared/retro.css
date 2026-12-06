@@ -1,4 +1,12 @@
 @font-face {
+  font-family: 'Architype Fodor';
+  src: url('/fonts/Architype%20Fodor%20W00.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'VT323';
   /* Retain the legacy family name for the existing section components. */
   src: url('/fonts/computer-says-no.otf') format('opentype');

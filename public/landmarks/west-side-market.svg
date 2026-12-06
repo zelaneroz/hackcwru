@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1000 800" fill="none" role="img" aria-labelledby="market-title market-description">
+  <title id="market-title">Cleveland West Side Market</title>
+  <desc id="market-description">A simple front-view vector illustration of West Side Market, with warm brick walls, cream stone trim, a large arched green window, and a tall clock tower topped by a green dome. The background is transparent.</desc>
+  <defs>
+    <clipPath id="market-window">
+      <path d="M286 474Q450 345 614 474V610H286Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- A quiet ground line keeps the illustration usable on any background. -->
+  <ellipse cx="499" cy="748" rx="447" ry="13" fill="#334c4320"/>
+
+  <!-- Low wings and sandstone foundation. -->
+  <path d="M76 451H776V710H76Z" fill="#bd7d47"/>
+  <path d="M68 435H784V452H68Z" fill="#ddd0ad"/>
+  <path d="M78 422H774V435H78Z" fill="#c96f48"/>
+  <path d="M76 565H776V582H76Z" fill="#e9ddbd"/>
+  <path d="M76 696H776V738H76Z" fill="#b7b29a"/>
+  <path d="M68 728H784V742H68Z" fill="#d8d0b6"/>
+  <g fill="#e9ddbd">
+    <path d="M76 452H93V696H76ZM207 452H230V696H207ZM670 452H690V696H670ZM754 452H776V696H754Z"/>
+  </g>
+  <g stroke="#a6663d" stroke-width="3" opacity=".55">
+    <path d="M104 477H196M104 547H196M104 608H196M700 477H742M700 547H742M700 608H742"/>
+  </g>
+  <g fill="#e9ddbd">
+    <path d="M114 486H147V550H114ZM164 486H197V550H164ZM704 486H739V550H704Z"/>
+    <path d="M109 607H194V684H109ZM703 607H742V684H703Z"/>
+  </g>
+  <g fill="#40574c">
+    <path d="M122 493H139V542H122ZM172 493H189V542H172ZM712 493H731V542H712Z"/>
+    <path d="M117 615H186V676H117ZM711 615H734V676H711Z"/>
+  </g>
+  <path d="M151 615V676M117 647H186" stroke="#9aaa8c" stroke-width="3"/>
+  <path d="M104 608H199L191 625H112Z" fill="#a95040"/>
+
+  <!-- The broad curved gable is the market hall's defining front elevation. -->
+  <path d="M230 435Q450 279 670 435V710H230Z" fill="#cd9256"/>
+  <path d="M238 445Q450 301 662 445" stroke="#af7548" stroke-width="4"/>
+  <path d="M210 425Q450 241 690 425L682 449Q450 285 218 449Z" fill="#e9ddbd"/>
+  <path d="M220 425Q450 260 680 425" stroke="#b6aa8a" stroke-width="4"/>
+  <path d="M219 451Q450 290 681 451" stroke="#b8ac8b" stroke-width="4"/>
+  <path d="M230 449H268V698H230ZM632 449H670V698H632Z" fill="#dbb482"/>
+  <path d="M224 464H274V481H224ZM626 464H676V481H626Z" fill="#e9ddbd"/>
+  <path d="M224 682H274V710H224ZM626 682H676V710H626Z" fill="#ddd0ad"/>
+  <path d="M242 495H256V539H242ZM644 495H658V539H644Z" fill="#40574c"/>
+  <path d="M249 496V536M651 496V536" stroke="#9aaa8c" stroke-width="2"/>
+
+  <!-- Simple carved stone crest, without small ornamental texture. -->
+  <path d="M406 348V333Q450 310 494 333V348Z" fill="#e9ddbd"/>
+  <circle cx="450" cy="337" r="11" stroke="#a69c7e" stroke-width="3"/>
+  <path d="M430 343q-17-18-28-6m68 6q17-18 28-6" stroke="#a69c7e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Large arched glazing, with a small number of clean vertical mullions. -->
+  <path d="M268 465Q450 313 632 465V626H268Z" fill="#e9ddbd"/>
+  <path d="M286 474Q450 345 614 474V610H286Z" fill="#354e44"/>
+  <g clip-path="url(#market-window)">
+    <path d="M294 410H370V610H294ZM450 410H526V610H450Z" fill="#577263"/>
+    <g stroke="#b4bda0" stroke-width="5">
+      <path d="M302 405V610M326 405V610M350 405V610M374 405V610M398 405V610M422 405V610M450 395V610M478 405V610M502 405V610M526 405V610M550 405V610M574 405V610M598 405V610"/>
+      <path d="M286 482H614M286 548H614"/>
+    </g>
+  </g>
+  <path d="M286 474Q450 345 614 474V610H286Z" stroke="#8b957b" stroke-width="4"/>
+  <path d="M268 620H632V652H268Z" fill="#ddd0ad"/>
+  <text x="450" y="641" fill="#5d6551" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="2" text-anchor="middle">WEST SIDE MARKET</text>
+
+  <!-- Ground-floor doors and small windows. -->
+  <path d="M268 652H632V710H268Z" fill="#c6ba9a"/>
+  <path d="M412 651H488V711H412Z" fill="#e9ddbd"/>
+  <path d="M422 659H478V710H422Z" fill="#354e44"/>
+  <path d="M450 659V710M422 676H478" stroke="#9aaa8c" stroke-width="3"/>
+  <g fill="#40574c">
+    <path d="M294 662H316V697H294ZM348 662H370V697H348ZM530 662H552V697H530ZM584 662H606V697H584Z"/>
+  </g>
+  <path d="M288 698H612V710H288Z" fill="#e0d5b6"/>
+  <path d="M230 710H670V738H230Z" fill="#b7b29a"/>
+  <path d="M403 710H497V722H403ZM392 722H508V732H392ZM381 732H519V742H381Z" fill="#e9ddbd"/>
+
+  <!-- Clock tower: tall brick shaft, pale corner stones, and a copper-green dome. -->
+  <path d="M764 222H914V710H764Z" fill="#d49a55"/>
+  <path d="M764 222H781V710H764ZM897 222H914V710H897Z" fill="#dfb778"/>
+  <path d="M785 236H893V246H785Z" fill="#c38a4b"/>
+  <g stroke="#bd8248" stroke-width="2" opacity=".5">
+    <path d="M785 292H893M785 352H893M785 412H893M785 472H893M785 532H893M785 592H893"/>
+  </g>
+  <g fill="#e9ddbd">
+    <path d="M792 270H813V318H792ZM792 388H813V436H792ZM792 506H813V554H792Z"/>
+  </g>
+  <g fill="#75826a">
+    <path d="M799 278H807V310H799ZM799 396H807V428H799ZM799 514H807V546H799Z"/>
+  </g>
+  <path d="M844 266H884V584H844Z" fill="#97503e"/>
+  <text transform="translate(856 425) rotate(-90)" fill="#fff1d2" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18" text-anchor="middle">West Side Market</text>
+  <path d="M756 620H922V638H756Z" fill="#e9ddbd"/>
+  <path d="M774 638H904V710H774Z" fill="#ddd0ad"/>
+  <path d="M814 653Q839 634 864 653V710H814Z" fill="#40574c"/>
+  <path d="M839 648V710" stroke="#9aaa8c" stroke-width="3"/>
+  <path d="M758 710H920V742H758Z" fill="#b7b29a"/>
+  <path d="M751 731H927V742H751Z" fill="#d8d0b6"/>
+
+  <!-- Front-facing clock chamber. -->
+  <path d="M776 116H902V214H776Z" fill="#dfb778"/>
+  <path d="M776 116H790V214H776ZM888 116H902V214H888Z" fill="#eee0ba"/>
+  <path d="M768 133H910V141H768ZM768 196H910V204H768Z" fill="#e9ddbd"/>
+  <path d="M760 211H918V227H760Z" fill="#e9ddbd"/>
+  <path d="M767 227H911V234H767Z" fill="#b9ac8a"/>
+  <circle cx="839" cy="166" r="34" fill="#526557"/>
+  <circle cx="839" cy="166" r="28" fill="#f6eacd"/>
+  <g stroke="#526557" stroke-width="2">
+    <path d="M839 142V147M839 185V190M815 166H820M858 166H863"/>
+    <path d="m827 145 2 4m20-4-2 4m-29 5 4 2m-4 20 4-2m5 13 2-4m20 4-2-4m13-29-4 2m4 20-4-2"/>
+  </g>
+  <path d="M839 148V166L853 174" stroke="#40574c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="839" cy="166" r="3" fill="#40574c"/>
+
+  <!-- Low, rounded copper roof and finial. -->
+  <path d="M775 108V91C775 28 903 28 903 91V108Z" fill="#91a68a"/>
+  <path d="M790 103V90q0-40 49-46 49 6 49 46v13" stroke="#70876e" stroke-width="3"/>
+  <path d="M839 42V105" stroke="#70876e" stroke-width="3"/>
+  <path d="M764 105H914V118H764Z" fill="#e9ddbd"/>
+  <path d="M775 118H903" stroke="#b9ac8a" stroke-width="3"/>
+  <path d="M839 43V20" stroke="#70876e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M832 20H846V34H832Z" fill="#91a68a"/>
+</svg>

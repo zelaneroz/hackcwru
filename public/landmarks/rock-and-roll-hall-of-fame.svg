@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1000 800" fill="none" role="img" aria-labelledby="rock-hall-title rock-hall-description">
+  <title id="rock-hall-title">Cleveland Rock &amp; Roll Hall of Fame</title>
+  <desc id="rock-hall-description">A simple front-facing vector illustration of the Rock and Roll Hall of Fame in Cleveland. Its blue-gray glass pyramid sits in front of white geometric towers, with the orange LONG LIVE ROCK sculpture in the foreground. The background is transparent.</desc>
+  <defs>
+    <clipPath id="rock-hall-front">
+      <path d="M60 640 475 280 822 640Z"/>
+    </clipPath>
+    <clipPath id="rock-hall-side">
+      <path d="M475 280 617 329 950 640H822Z"/>
+    </clipPath>
+    <pattern id="rock-hall-front-glass" width="40" height="38" patternUnits="userSpaceOnUse" patternTransform="skewX(-12)">
+      <path d="M0 0H40V38" stroke="#a8bbb8" stroke-width="1.8" opacity=".55"/>
+    </pattern>
+    <pattern id="rock-hall-side-glass" width="36" height="38" patternUnits="userSpaceOnUse" patternTransform="skewX(24)">
+      <path d="M0 0H36V38" stroke="#92a9a9" stroke-width="1.5" opacity=".5"/>
+    </pattern>
+  </defs>
+
+  <!-- White geometric volumes behind the glass pyramid. -->
+  <path d="M472 166H614V403H472Z" fill="#eeeae0"/>
+  <path d="M472 166H487V403H472Z" fill="#fbf7eb"/>
+  <path d="M614 166 640 181V403H614Z" fill="#d6d9d0"/>
+  <path d="M472 166 497 151H629L640 181 614 166Z" fill="#faf7ef"/>
+  <g stroke="#d3d6cd" stroke-width="1.5">
+    <path d="M502 170V374M533 170V374M564 170V374M595 170V374"/>
+    <path d="M487 200H614M487 232H614M487 264H614M487 296H614M487 328H614"/>
+  </g>
+
+  <!-- The hall's curved left wing and small angular right wing. -->
+  <path d="M145 405V376Q239 349 341 414V556H145Z" fill="#eeeae0"/>
+  <path d="M145 405Q239 378 341 443M145 447Q239 421 341 485M145 489Q239 464 341 527" stroke="#d3d6cd" stroke-width="2"/>
+  <path d="M178 370V548M216 371V548M254 379V550M292 395V552" stroke="#d3d6cd" stroke-width="1.5"/>
+  <path d="M118 446 145 438V556H118Z" fill="#d6d9d0"/>
+  <path d="M118 446V487L341 524V483Z" fill="#f5f1e7"/>
+  <path d="M723 403 794 374V540H723Z" fill="#eeeae0"/>
+  <path d="M735 410 780 391M735 445 780 426M735 480 780 461M753 395V529M777 385V529" stroke="#d3d6cd" stroke-width="1.5"/>
+
+  <!-- Two broad glass planes make the pyramid readable as a simple silhouette. -->
+  <path d="M475 280 617 329 950 640H822Z" fill="#294b59"/>
+  <g clip-path="url(#rock-hall-side)">
+    <path d="M460 270H960V650H460Z" fill="url(#rock-hall-side-glass)"/>
+    <path d="M617 329 901 640H947Z" fill="#416575" opacity=".65"/>
+    <path d="M617 329 901 640M557 308 863 640" stroke="#8babae" stroke-width="2" opacity=".7"/>
+  </g>
+  <path d="M60 640 475 280 822 640Z" fill="#365967"/>
+  <g clip-path="url(#rock-hall-front)">
+    <path d="M80 640 409 304 501 292 334 640Z" fill="#5b7e88" opacity=".35"/>
+    <path d="M578 370 759 640H681L520 327Z" fill="#203d4b" opacity=".3"/>
+    <path d="M40 270H842V652H40Z" fill="url(#rock-hall-front-glass)"/>
+    <path d="M475 280 278 640M475 280 475 640M475 280 655 640" stroke="#b4c4be" stroke-width="2" opacity=".6"/>
+  </g>
+  <path d="M60 640 475 280 822 640M475 280 617 329 950 640" stroke="#b7c3b9" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M475 280 822 640M617 329 950 640" stroke="#d4d7cb" stroke-width="2" stroke-linecap="round"/>
+  <path d="M53 642H957" stroke="#253f49" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- A small entrance canopy sits below the glass facade. -->
+  <path d="M302 619H698V641H302Z" fill="#263d45"/>
+  <text x="500" y="634" fill="#e8d6b4" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.7" text-anchor="middle">ROCK &amp; ROLL HALL OF FAME</text>
+  <path d="M339 646H661V685H339Z" fill="#d4d9ce"/>
+  <path d="M356 649H644V685H356Z" fill="#314b50"/>
+  <path d="M392 649V685M428 649V685M464 649V685M500 649V685M536 649V685M572 649V685M608 649V685" stroke="#a8b8b1" stroke-width="3"/>
+
+  <!-- Low plaza and the landmark orange sculpture, kept as editable SVG lettering. -->
+  <path d="M55 684H945L967 735H33Z" fill="#d5c0a4"/>
+  <path d="M63 698H937M47 724H953" stroke="#c1ab91" stroke-width="2"/>
+  <ellipse cx="500" cy="750" rx="459" ry="12" fill="#334c4320"/>
+  <path d="M35 732H965V747H35Z" fill="#2e3d40"/>
+  <path d="M35 732H965" stroke="#526064" stroke-width="3"/>
+  <text x="503" y="723" textLength="899" lengthAdjust="spacingAndGlyphs" fill="#a83f20" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700" letter-spacing="-2" text-anchor="middle">LONG LIVE ROCK</text>
+  <text x="500" y="719" textLength="899" lengthAdjust="spacingAndGlyphs" fill="#ee651f" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700" letter-spacing="-2" text-anchor="middle">LONG LIVE ROCK</text>
+</svg>
