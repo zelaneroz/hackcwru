@@ -1,4 +1,4 @@
-/* The final landscape section dissolves into the white team footer below. */
+/* The soil layers meet the white team footer with a smooth cutaway edge. */
 .world-scroll-container:has(> .bliss-chapter) > .bliss-chapter:last-child::after {
   content: '';
   position: absolute;
@@ -7,7 +7,7 @@
   left: 0;
   z-index: 2;
   height: 64px;
-  background: url('/backgrounds/pixel-edge-footer.svg') no-repeat center bottom / cover;
+  background: url('/backgrounds/soil-edge-footer.svg') no-repeat center bottom / 100% 100%;
   pointer-events: none;
 }
 

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 200 1600 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <!-- A quiet surface gives way to broad, gently uneven soil strata. -->
+  <path d="M0 0H1600V1200H0Z" fill="#4e311f"/>
+  <path d="M0 0H1600V165H0Z" fill="#d8eeea"/>
+  <path d="M0 56Q235 18 490 56T1000 51T1600 42V81Q1315 104 1028 78T482 86T0 91Z" fill="#edf6ed" opacity=".75"/>
+  <path d="M0 156Q245 143 441 161T855 152T1264 164T1600 149V358Q1371 389 1140 354T661 374T201 346T0 367Z" fill="#9b6036"/>
+  <path d="M0 345Q215 322 430 351T876 343T1279 360T1600 344V616Q1328 588 1115 625T650 600T211 628T0 605Z" fill="#89502c"/>
+  <path d="M0 597Q219 626 433 598T889 614T1300 595T1600 614V845Q1383 871 1127 842T664 865T208 836T0 853Z" fill="#754522"/>
+  <path d="M0 835Q216 814 428 848T873 830T1300 849T1600 834V1044Q1361 1008 1121 1041T667 1020T215 1054T0 1030Z" fill="#633b22"/>
+  <path d="M0 1031Q224 1068 441 1038T888 1053T1311 1031T1600 1050V1200H0Z" fill="#4e311f"/>
+
+  <!-- A low grass cap and a handful of roots keep the surface light. -->
+  <path d="M0 143Q224 129 439 146T869 139T1290 149T1600 135V167Q1383 178 1164 164T717 170T276 159T0 170Z" fill="#739244"/>
+  <path d="M0 139Q228 127 441 143T865 136T1291 146T1600 132V149Q1383 160 1164 147T717 153T276 142T0 153Z" fill="#8fae4a"/>
+  <g stroke="#8fae4a" stroke-width="5" stroke-linecap="round">
+    <path d="M50 142l-9-22m11 22 9-28m74 27-9-21m11 21 8-14M286 141l-6-22m8 22 13-15M482 146l-9-22m12 22 9-27M720 146l-8-21m11 21 9-28M977 141l-9-24m12 24 10-18M1230 146l-8-25m12 25 10-29M1469 140l-10-24m14 24 8-17M1562 136l-8-19"/>
+  </g>
+  <g stroke="#c5a36d" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
+    <path d="M101 163v43l-15 17m15-31 13 16M322 165l-5 35m3-18 12 14M588 165v29l-11 13M827 163l4 43 14 17m-15-29-12 12M1110 166v36m0-17-13 13M1417 165l6 49-13 15m11-26 14 11"/>
+  </g>
+
+  <!-- Small pebbles stay around the edges, leaving the sponsor area open. -->
+  <g fill="#b17b4e" opacity=".72">
+    <ellipse cx="78" cy="292" rx="16" ry="9"/><ellipse cx="124" cy="312" rx="8" ry="5"/>
+    <ellipse cx="1502" cy="295" rx="14" ry="8"/><ellipse cx="1454" cy="319" rx="7" ry="5"/>
+    <ellipse cx="62" cy="723" rx="12" ry="8"/><ellipse cx="104" cy="748" rx="7" ry="5"/>
+    <ellipse cx="1516" cy="713" rx="15" ry="9"/><ellipse cx="1468" cy="735" rx="8" ry="6"/>
+    <ellipse cx="515" cy="1117" rx="19" ry="11"/><ellipse cx="561" cy="1144" rx="10" ry="6"/>
+    <ellipse cx="1056" cy="1098" rx="17" ry="10"/><ellipse cx="1095" cy="1123" rx="8" ry="6"/>
+  </g>
+  <g fill="#38291f" opacity=".5">
+    <ellipse cx="59" cy="1110" rx="39" ry="22"/><ellipse cx="133" cy="1155" rx="27" ry="15"/>
+    <ellipse cx="1448" cy="1134" rx="34" ry="20"/><ellipse cx="1546" cy="1084" rx="29" ry="16"/>
+    <ellipse cx="755" cy="1168" rx="41" ry="21"/><ellipse cx="850" cy="1131" rx="24" ry="14"/>
+  </g>
+
+  <!-- Cream fossil fragments are simple silhouettes, never a texture. -->
+  <g stroke="#e2cfa5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 429l76-15m-79 9 5 12m71-27 5 12" stroke-width="8"/>
+    <path d="M1458 467q35-42 66-8m-63 2q23-27 40-7" stroke-width="7"/>
+    <path d="M72 819q30 24 48-5m-39 5q17 9 23-3" stroke-width="6"/>
+    <path d="M1458 852l65 19m-65-25-3 12m69 7-3 12" stroke-width="7"/>
+  </g>
+
+  <!-- A partial rib fossil and a small shell sit below the display area. -->
+  <g transform="translate(265 960) rotate(-13)" stroke="#e2cfa5" stroke-width="7" stroke-linecap="round">
+    <path d="M-116 0Q-36-18 74 4"/>
+    <path d="M-91-6q-17-39 16-57m-16 61q-16 36 18 51M-56-11q-15-44 18-63m-18 64q-15 43 20 57M-19-12q-11-43 19-59m-19 61q-9 43 23 55M18-8q-4-35 21-45m-21 48q-4 34 21 43M54-1q2-25 21-30m-21 34q1 24 20 28"/>
+    <path d="M-130 1l-21 7m251-1 19 10" stroke-width="9"/>
+  </g>
+  <g transform="translate(1326 980) rotate(12)">
+    <path d="M-76 17C-83-61 64-76 79 7L15 49Z" fill="#e2cfa5"/>
+    <g stroke="#8e603b" stroke-width="4" stroke-linecap="round">
+      <path d="M9 37-54-12M12 36-29-34M16 35 2-43M21 32 34-38M25 29 60-17"/>
+    </g>
+  </g>
+</svg>

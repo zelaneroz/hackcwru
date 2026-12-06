@@ -3,24 +3,31 @@ import { sponsors as defaultSponsors, type Sponsor } from '../data/sponsors-data
 
 let instance = 0
 
-/** A borderless logo grid; all images and sizes come from the sponsor data. */
+/** Reusable stone display plaques; all logos and sizes come from sponsor data. */
 export function mountSponsorsGrid(host: HTMLElement, sponsors: readonly Sponsor[] = defaultSponsors): { destroy(): void } {
   const stage = document.createElement('div')
   stage.className = 'sponsors-grid-stage'
   const heading = document.createElement('h2')
   heading.className = 'sponsors-grid-title'
   heading.id = `sponsors-grid-${++instance}-title`
-  heading.textContent = 'thanks to our sponsors!'
+  heading.textContent = 'Thanks to our sponsors!'
   const grid = document.createElement('ul')
   grid.className = 'sponsors-grid'
   grid.setAttribute('aria-labelledby', heading.id)
   const events = new AbortController()
+  const plaqueTemplate = document.createElement('template')
+  plaqueTemplate.innerHTML = `
+    <div class="sponsor-plaque">
+      <div class="sponsor-plaque-mounts" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="sponsor-plaque-surface"></div>
+    </div>`
 
   for (const sponsor of sponsors) {
     const item = document.createElement('li')
     item.className = 'sponsor-grid-item'
     item.dataset.size = sponsor.size
     item.dataset.sponsorId = sponsor.id
+    const plaque = plaqueTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement
     const logoFrame = document.createElement(sponsor.url ? 'a' : 'div')
     logoFrame.className = sponsor.url ? 'sponsor-logo-link' : 'sponsor-logo-frame'
     if (sponsor.url) {
@@ -46,7 +53,8 @@ export function mountSponsorsGrid(host: HTMLElement, sponsors: readonly Sponsor[
     }, { once: true, signal: events.signal })
     image.src = sponsor.image
     logoFrame.append(image, fallback)
-    item.append(logoFrame)
+    plaque.querySelector('.sponsor-plaque-surface')!.append(logoFrame)
+    item.append(plaque)
     grid.append(item)
   }
 

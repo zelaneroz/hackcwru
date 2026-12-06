@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="320" viewBox="0 0 1600 320" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="tunnel-soil-concrete" x1="0" y1="40" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#263b49"/><stop offset="1" stop-color="#344b5a"/>
+    </linearGradient>
+    <linearGradient id="tunnel-soil-pipe" x1="0" y1="72" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c8c92"/><stop offset=".35" stop-color="#536978"/><stop offset="1" stop-color="#263b49"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The tunnel lining is revealed in section, with earth continuing beneath it. -->
+  <path d="M0 0H1600V320H0Z" fill="#9b6036"/>
+  <path d="M0 0H1600V133L1460 133 1429 162 1283 162 1249 191 1047 191 1012 163 800 163 758 200 578 200 547 173 326 173 294 149 143 149 115 176H0Z" fill="#633f2b" opacity=".65"/>
+  <path d="M0 0H1600V115L1454 115 1423 144 1277 144 1243 173 1053 173 1018 145 794 145 752 182 584 182 553 155 332 155 300 131 137 131 109 158H0Z" fill="url(#tunnel-soil-concrete)"/>
+  <path d="M0 87H115L143 60H307L339 84H558L589 111H747L789 74H1025L1060 102H1238L1272 73H1418L1449 44H1600V71H1460L1429 100H1283L1249 129H1047L1012 101H800L758 138H578L547 111H326L294 87H154L126 114H0Z" fill="#536978"/>
+  <path d="M0 0H1600V45H0Z" fill="#263b49"/>
+
+  <!-- A utility pipe emerges from the concrete and ends at the exposed cutaway. -->
+  <path d="M1073 57H1451Q1493 57 1493 99V132" stroke="#172936" stroke-width="42"/>
+  <path d="M1073 52H1451Q1488 52 1488 89V125" stroke="url(#tunnel-soil-pipe)" stroke-width="30"/>
+  <path d="M1073 41H1451Q1470 41 1481 55" stroke="#96a6aa" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M1159 33H1175V72H1159ZM1370 33H1386V72H1370Z" fill="#344b5a" stroke="#718791" stroke-width="2"/>
+  <path d="M1470 114H1506V130H1470Z" fill="#344b5a" stroke="#718791" stroke-width="2"/>
+
+  <!-- A few fallen concrete fragments make the change from structure to soil clear. -->
+  <path d="M158 190 194 177 214 196 181 209Z" fill="#536978"/>
+  <path d="M158 190 181 198 214 196 181 209Z" fill="#344b5a"/>
+  <path d="M465 202 488 193 503 211 474 220Z" fill="#536978"/>
+  <path d="M914 193 946 180 971 203 934 217Z" fill="#536978"/>
+  <path d="M914 193 934 205 971 203 934 217Z" fill="#344b5a"/>
+  <path d="M1290 217 1308 206 1324 219 1305 231Z" fill="#6d7d82"/>
+
+  <!-- The final band matches the first Sponsors soil layer exactly. -->
+  <path d="M0 260H1600V320H0Z" fill="#9b6036"/>
+</svg>

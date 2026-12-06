@@ -84,16 +84,11 @@
   min-width: 0;
 }
 
-.bliss-chapter .world-section,
-.bliss-chapter .sponsors-grid-stage { background: transparent; }
+.bliss-chapter .world-section { background: transparent; }
 
 .bliss-chapter .schedule-calendars-heading {
   color: #111;
   text-shadow: 0 1px #ffffffb3;
-}
-.bliss-chapter .sponsors-grid-title {
-  color: #000;
-  text-shadow: -1px 0 #ffffffb3, 1px 0 #ffffffb3, 0 -1px #ffffffb3, 0 1px #ffffffb3;
 }
 
 @keyframes bliss-cloud-drift {
