@@ -4,7 +4,7 @@ import { mountScheduleCalendars } from '../elements/schedule-calendars'
 import { mountFAQ } from '../elements/faq'
 import { mountSponsorsGrid } from '../elements/sponsors-grid'
 import { mountTeamFooter } from '../elements/team-footer'
-import { mountAsciiSkyline } from '../elements/ascii-skyline'
+import { mountAbout } from '../elements/about'
 import { mountPixelCursor } from '../elements/pixel-cursor'
 import { mountScrollHero } from '../elements/scroll-hero'
 import { mountBlissMotion } from '../elements/bliss-motion'
@@ -26,7 +26,10 @@ const sections = [
 const infoContent = `
   <div class="info-webcore">
     <figure class="info-webcore-art"></figure>
-    <p class="info-webcore-copy">${siteContent.aboutCopy}</p>
+    <div class="info-webcore-copy">
+      <h2 class="info-webcore-heading">About HackCWRU</h2>
+      <p class="info-webcore-description">${siteContent.aboutCopy}</p>
+    </div>
   </div>
 `
 
@@ -56,7 +59,7 @@ app.innerHTML = `
 `
 
 const teamFooter = mountTeamFooter(app)
-const skyline = mountAsciiSkyline(app.querySelector<HTMLElement>('.info-webcore-art')!)
+const about = mountAbout(app.querySelector<HTMLElement>('.info-webcore-art')!)
 const scrollHero = mountScrollHero(app.querySelector<HTMLElement>('#main')!, { registrationUrl })
 const navigation = mountFloatingNav(app, {
   world: app,
@@ -72,7 +75,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   pixelCursor.destroy()
   blissMotion.destroy()
   scrollHero.destroy()
-  skyline.destroy()
+  about.destroy()
   teamFooter.destroy()
   sponsorsGrid.destroy()
   faq.destroy()

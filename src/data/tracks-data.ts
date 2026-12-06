@@ -4,7 +4,7 @@ export interface HackTrack {
   title: string
   image: { src: string; alt: string }
   audio: { src: string; duration: number }
-  bullets: [string]
+  bullets: string[]
   prizes: { award: string; details: string }[]
 }
 
@@ -19,9 +19,7 @@ export const hackTracks: HackTrack[] = [
     bullets: [
       'Develop intelligent agents, neural networks, or LLM-based solutions to solve modern problems.',
     ],
-    prizes: [
-      { award: 'Best AI Project', details: 'Trophy & sponsor gift cards' }
-    ],
+    prizes: [],
   },
   {
     id: 'hardware',
@@ -32,21 +30,34 @@ export const hackTracks: HackTrack[] = [
     bullets: [
       'Build tools that make everyday life more accessible, inclusive, and independent.',
     ],
-    prizes: [
-      { award: 'Best Accessible Design', details: 'Trophy & sponsor gift cards' }
+    prizes: [],
+  },
+  {
+    id: 'socialimpact',
+    filename: 'socialimpact.txt',
+    title: 'Suprise Track',
+    image: { src: '/track-art/planet.svg', alt: 'Pixel art of a ringed planet' },
+    audio: { src: '/tracks/track3.m4a', duration: 39.142 },
+    bullets: [
+      'To be revealed during the opening ceremony!',
     ],
+    prizes: [],
   },
   {
     id: 'special',
     filename: 'special.txt',
-    title: 'Special Track',
-    image: { src: '/track-art/planet.svg', alt: 'Pixel art of a ringed planet' },
+    title: 'Challenges',
+    image: { src: '/track-art/challenges.svg', alt: 'Pixel art of a trophy' },
     audio: { src: '/tracks/track3.m4a', duration: 39.142 },
     bullets: [
-      'Turn a local challenge into a project that helps your community or the planet.',
+      'Projects from either the software or hardware track may be considered for the following special prizes & challenges:',
+      '✦ Cybersecurity Challenge',
+      '✦ K-12 Challenge',
+      '✦ Medical Device Challenge',
+      '✦ Entertainment Challenge',
+      '✦ Fan Favorite',
+      '✦ Best CWRU Spirit',
     ],
-    prizes: [
-      { award: 'Best Community Impact', details: 'Trophy & sponsor gift cards' }
-    ],
+    prizes: [],
   },
 ]

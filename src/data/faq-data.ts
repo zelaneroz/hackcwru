@@ -16,7 +16,7 @@ export interface FAQContent {
 // The introduction and attendance answer follow the supplied reference.
 export const faqContent: FAQContent = {
   directory: String.raw`C:\HACKCWRU\FAQ`,
-  title: 'FAQ',
+  title: 'FAQs',
   introduction:
     'HackCWRU will take place in person from February 13 through February 15, 2026. It will include 36 hours of hacking, events, speakers, and more.',
   items: [

@@ -1,67 +1,129 @@
+#info.world-section { min-height: 0; }
+
 .info-webcore {
-  display: grid;
-  grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
-  align-items: center;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 1440px;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin-inline: auto;
-  padding-block: 88px 48px;
-}
-
-.info-webcore-art {
-  min-width: 0;
-  margin: 0;
-}
-
-.skyline-art {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 5 / 4;
-  container-type: inline-size;
-  background: #fff;
-  color: #0b64c6;
-}
-
-.skyline-ascii {
-  margin: 0;
-  font: 400 clamp(3px, 1.8cqw, 14px)/1.05 'Courier New', Courier, monospace;
-  font-variant-ligatures: none;
-  letter-spacing: 0;
-  white-space: pre;
-  tab-size: 2;
-  text-align: left;
+  padding-top: clamp(100px, 8vw, 140px);
+  overflow: hidden;
+  background: #f5c9ad;
+  color: #164d83;
 }
 
 .info-webcore-copy {
-  justify-self: center;
-  width: calc(100% - 48px);
-  max-width: 32ch;
+  position: relative;
+  z-index: 1;
+  order: -1;
+  width: min(75%, 800px);
+  margin: 0 0 40px 6.5%;
+}
+
+.info-webcore-heading {
+  margin: 0 0 18px;
+  font: 700 clamp(30px, 3.5vw, 42px)/1.15 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  letter-spacing: -.02em;
+}
+
+.info-webcore-description {
   margin: 0;
-  color: #0b64c6;
-  font: 400 clamp(28px, 3.45vw, 40px)/.92 'Computer Says No', 'Courier New', monospace;
-  text-align: center;
+  font: 400 clamp(18px, 1.7vw, 24px)/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  text-wrap: pretty;
 }
 
-@media (max-width: 640px) {
-  .info-webcore {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 32px;
-    padding-block: 128px 48px;
-  }
-
-  .info-webcore-art { justify-self: center; width: min(100%, 480px); }
-  .info-webcore-copy { font-size: 28px; }
+.info-webcore-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 700;
+  margin: 0;
 }
 
-@supports not (font-size: 1cqw) {
-  .skyline-ascii { font-size: clamp(3px, .9vw, 12px); }
+.about-boardwalk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
 
-  @media (max-width: 640px) {
-    .skyline-ascii { font-size: clamp(3px, 1.8vw, 9px); }
+.about-boardwalk-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: 'Computer Says No', 'Courier New', monospace;
+  fill: #164d83;
+}
+
+.about-lake-colors { transform: translateY(158px); }
+.about-sunset { transform: translateY(35px); }
+.about-high-clouds { transform: translateY(calc(var(--about-sky-height, 400px) * -.58)); }
+.about-boat text { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; }
+.about-stat-value { font-size: 44px; }
+.about-stat-label { font-size: 22px; }
+.about-lake-sign-title { font: italic 36px Georgia, 'Times New Roman', serif; }
+
+/* Each simple silhouette carries one statistic. */
+.about-boat-position { shape-rendering: geometricPrecision; }
+.about-boat-position--hackers { transform: translate(240px, 135px); }
+.about-boat-position--prizes { transform: translate(740px, 60px); }
+.about-boat-position--projects { transform: translate(1180px, 190px); }
+.about-boat-position--institutions { transform: translate(380px, 445px); }
+.about-landing { transform: translate(1295px, 570px); }
+
+.about-boat {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 180ms ease, translate 180ms ease, filter 180ms ease;
+  animation: about-boat-drift 10s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.about-boat-position--prizes .about-boat { animation-delay: -3s; animation-duration: 13s; }
+.about-boat-position--projects .about-boat { animation-delay: -6s; }
+.about-boat-position--institutions .about-boat { animation-delay: -2s; animation-duration: 12s; }
+.about-water { animation: about-water-ripple 7s steps(6, end) infinite alternate; animation-play-state: paused; }
+.about-boardwalk[data-motion='active'] :is(.about-boat, .about-water) { animation-play-state: running; }
+
+.about-boat-position:focus-visible { outline: 2px dashed #fff6dd; outline-offset: 8px; }
+.about-boat-position:focus-visible .about-boat {
+  scale: 1.035;
+  translate: 0 -5px;
+  filter: drop-shadow(0 5px 5px #123b6055) drop-shadow(0 0 3px #ffe7a6);
+}
+@media (hover: hover) {
+  .about-boat-position:hover .about-boat {
+    scale: 1.035;
+    translate: 0 -5px;
+    filter: drop-shadow(0 5px 5px #123b6055) drop-shadow(0 0 3px #ffe7a6);
   }
+}
+
+@keyframes about-boat-drift {
+  from { transform: translate(-4px, 2px); }
+  to { transform: translate(6px, -3px); }
+}
+@keyframes about-water-ripple {
+  from { transform: translateX(-6px); opacity: .18; }
+  to { transform: translateX(6px); opacity: .3; }
+}
+
+@media (max-width: 700px) {
+  .info-webcore { padding-top: 136px; }
+  .info-webcore-copy { width: 86%; margin: 0 7% 32px; }
+  .info-webcore-description { font-size: 18px; }
+  .info-webcore-art { aspect-ratio: 720 / 1240; }
+  .about-sunset { transform: translate(-510px, 35px); }
+  .about-sunset-reflection { transform: translateX(-510px); }
+  .about-sunset-clouds { transform: translate(-75px, 6px); }
+  .about-sunset-gulls { transform: translate(-130px, 25px); }
+  .about-stat-label { font-size: 24px; }
+  .about-high-clouds { transform: translate(-570px, calc(var(--about-sky-height, 400px) * -.8)); opacity: .2; }
+  .about-boat-position--hackers { transform: translate(180px, 40px); }
+  .about-boat-position--prizes { transform: translate(470px, 180px); }
+  .about-boat-position--projects { transform: translate(185px, 500px); }
+  .about-boat-position--institutions { transform: translate(530px, 800px); }
+  .about-landing { transform: translate(565px, 1080px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-boardwalk * { animation: none !important; }
+  .about-boardwalk .about-boat { transition: none; scale: 1; translate: none; }
 }

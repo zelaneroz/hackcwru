@@ -12,3 +12,11 @@ export const siteContent = {
 }
 
 export const siteTitle = `${siteContent.eventName} ${siteContent.eventYear}`
+
+// Confirmed event totals can be filled in here; shared by the waterfront art and its accessible description.
+export const aboutStats = {
+  hackers: '200+',
+  prizes: '$10,000+',
+  projects: '50+',
+  institutions: '~10',
+}

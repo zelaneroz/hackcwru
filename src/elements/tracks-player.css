@@ -36,7 +36,7 @@
 
 .tracks-player {
   display: grid;
-  grid-template-columns: minmax(0, 240px) minmax(0, 360px);
+  grid-template-columns: minmax(0, 240px) minmax(0, 460px);
   align-items: start;
   justify-content: center;
   gap: clamp(32px, 7vw, 100px);
@@ -48,6 +48,7 @@
 
 .tracks-player-console,
 .tracks-player-content { min-width: 0; }
+.tracks-player-content { width: min(100%, 460px); }
 
 .tracks-player-title {
   margin: 0 0 24px;
@@ -161,7 +162,7 @@
 .tracks-player-row-duration { white-space: nowrap; }
 
 .tracks-player-detail {
-  max-width: 36ch;
+  max-width: 44ch;
   margin-top: 28px;
   margin-inline: auto;
   color: #fff;
@@ -187,7 +188,7 @@
 @media (max-width: 640px) {
   #tracks.world-section { --tracks-edge-height: 48px; }
   .tracks-player-stage { padding: 100px 20px calc(var(--tracks-edge-height) + 24px); }
-  .tracks-player { grid-template-columns: minmax(0, 360px); gap: 32px; font-size: 28px; }
+  .tracks-player { grid-template-columns: minmax(0, 460px); gap: 32px; font-size: 28px; }
   .tracks-player-console { width: min(100%, 240px); margin-inline: auto; }
   .tracks-player-title { margin-bottom: 20px; font-size: 50px; }
   .tracks-player-content { padding-top: 0; }
