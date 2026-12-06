@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="catacomb-wall" x1="0" y1="110" x2="0" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4b6070"/><stop offset="1" stop-color="#293e4e"/>
+    </linearGradient>
+    <linearGradient id="catacomb-floor" x1="800" y1="690" x2="800" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#344b58"/><stop offset="1" stop-color="#182b38"/>
+    </linearGradient>
+    <linearGradient id="catacomb-light" x1="1600" y1="350" x2="1040" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d4c7a1" stop-opacity=".3"/><stop offset="1" stop-color="#d4c7a1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Broad concrete planes lead to one quiet, distant passage. -->
+  <path d="M0 0H1600V1200H0Z" fill="#213441"/>
+  <path d="M0 0 520 350H1080L1600 0Z" fill="#172936"/>
+  <path d="M0 0 520 350V790L0 1200Z" fill="url(#catacomb-wall)"/>
+  <path d="M1600 0 1080 350V790L1600 1200Z" fill="#425867"/>
+  <path d="M0 1200 520 790H1080L1600 1200Z" fill="url(#catacomb-floor)"/>
+  <path d="M520 350H1080V790H520Z" fill="#364c5a"/>
+  <path d="M1600 175 1080 430V790L1600 1200Z" fill="url(#catacomb-light)"/>
+
+  <!-- Repeated shoulders and lintels echo the old subterranean corridor. -->
+  <path d="M0 0H1600V105L1410 226H190L0 105Z" fill="#263b49"/>
+  <path d="M190 226H1410L1368 263H232Z" fill="#536978"/>
+  <path d="M0 105 190 226V1047L122 1100V266L0 187Z" fill="#344b5a"/>
+  <path d="M1600 105 1410 226V1047L1478 1100V266L1600 187Z" fill="#526675"/>
+
+  <path d="M354 278H1246L1302 338V950L1248 908V365L1212 323H388L352 365V908L298 950V338Z" fill="#263c4b"/>
+  <path d="M388 323H1212L1248 365H352Z" fill="#5b7180"/>
+  <path d="M1248 365V908L1226 890V377Z" fill="#6a7b82"/>
+
+  <path d="M490 381H1110L1144 420V836L1105 808V445L1086 420H514L495 445V808L456 836V420Z" fill="#263b49"/>
+  <path d="M514 420H1086L1105 445H495Z" fill="#566b78"/>
+
+  <path d="M605 463H995L1020 492V788H982V510L968 493H632L618 510V788H580V492Z" fill="#263c49"/>
+  <path d="M632 493H968L982 510H618Z" fill="#5c707a"/>
+  <path d="M690 527H910L927 547V760H902V559L893 549H707L698 559V760H673V547Z" fill="#243b47"/>
+  <path d="M735 578H865V735H735Z" fill="#1b303d"/>
+  <path d="M773 615H827V721H773Z" fill="#142632"/>
+
+  <!-- A few long seams and pipes carry the perspective along the walls. -->
+  <g stroke="#192f3e" stroke-linecap="round">
+    <path d="M0 375 298 458M354 474l102 29m39 11 85 23m38 12 55 17" stroke-width="12"/>
+    <path d="M1600 320 1302 445m-54 23-104 43m-39 16-85 35m-38 15-55 23" stroke-width="9"/>
+    <path d="M56 398v185q0 36 36 49l74 27M1530 372v169q0 25-27 34l-45 17" stroke-width="6"/>
+  </g>
+  <g stroke="#75909b" stroke-opacity=".18" stroke-width="2">
+    <path d="M0 569 298 605m56 6 102 12m792-17 352-74M0 809l298-46m1004-1 298 75"/>
+    <path d="M73 47 528 349m999-302-455 302"/>
+    <path d="M75 586v186m150-460v235m1297-20V363m-122 255v166"/>
+  </g>
+
+  <!-- The rails and narrow walkway remain low, outside the reading area. -->
+  <path d="M665 790 500 1200H544L687 790ZM913 790l143 410h44L935 790Z" fill="#111f2b"/>
+  <path d="M683 790 541 1200H553L691 790ZM909 790l138 410h12L917 790Z" fill="#7f8f93"/>
+  <path d="M704 790 626 1200H974L896 790Z" fill="#536671" opacity=".28"/>
+  <g stroke="#91a0a2" stroke-opacity=".14">
+    <path d="M688 852H912M674 917H926M654 1000H946M629 1104H971" stroke-width="4"/>
+    <path d="M306 1163H449m700-64h126M235 1018h115m863-80h102" stroke-width="3"/>
+  </g>
+</svg>

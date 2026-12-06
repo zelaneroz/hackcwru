@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="road-underground-concrete" x1="0" y1="115" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#536978"/><stop offset="1" stop-color="#263b49"/>
+    </linearGradient>
+    <linearGradient id="road-underground-pipe" x1="0" y1="180" x2="0" y2="264" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c8c92"/><stop offset=".25" stop-color="#5b7180"/><stop offset=".75" stop-color="#344b5a"/><stop offset="1" stop-color="#213441"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The surface continues the highway's final cross-section. -->
+  <path d="M0 0H1600V420H0Z" fill="#263b49"/>
+  <path d="M0 0H1600V126H0Z" fill="#658652"/>
+  <path d="M121 0H1479L1521 126H79Z" fill="#a6af9d"/>
+  <path d="M160 0H1440L1482 126H118Z" fill="#424f54"/>
+  <path d="M401 0H1199L1226 126H374Z" fill="#788283" opacity=".1"/>
+  <path d="M174 0 132 126M1426 0l42 126" stroke="#f2eed9" stroke-width="6"/>
+  <path d="M789 0H797L796 126H788ZM803 0H811L812 126H804Z" fill="#efcf79"/>
+
+  <!-- A concrete road deck reveals the utility space underneath. -->
+  <path d="M0 88 330 108 770 96 1255 72 1600 88V167L1255 151 770 175 330 187 0 167Z" fill="#81918c"/>
+  <path d="M0 104 330 124 770 112 1255 88 1600 104V136L1255 120 770 144 330 156 0 136Z" fill="#a6af9d"/>
+  <path d="M0 156 330 176 770 164 1255 140 1600 156V420H0Z" fill="url(#road-underground-concrete)"/>
+  <path d="M0 156 330 176 770 164 1255 140 1600 156V177L1255 161 770 185 330 197 0 177Z" fill="#213441"/>
+  <path d="M257 183H285V337H257ZM1386 165H1414V337H1386Z" fill="#344b5a"/>
+  <path d="M285 183H297V337H285ZM1414 165H1426V337H1414Z" fill="#5b7180"/>
+
+  <!-- One broad pipe bends down toward the catacombs. -->
+  <path d="M-30 238H1168q81 0 81 81v22" stroke="#172936" stroke-width="88" stroke-linejoin="round"/>
+  <path d="M-30 226H1168q81 0 81 81v22" stroke="url(#road-underground-pipe)" stroke-width="68" stroke-linejoin="round"/>
+  <path d="M-30 202H1168q54 0 76 38" stroke="#9ca8a6" stroke-opacity=".45" stroke-width="6"/>
+  <g fill="#344b5a" stroke="#70848c" stroke-width="3">
+    <rect x="178" y="185" width="23" height="82" rx="3"/>
+    <rect x="716" y="185" width="23" height="82" rx="3"/>
+    <rect x="1111" y="185" width="23" height="82" rx="3"/>
+  </g>
+  <path d="M1230 298h39v20h-39Z" fill="#344b5a" stroke="#70848c" stroke-width="3"/>
+  <path d="M1600 294H1490q-54 0-54 54v12" stroke="#192f3e" stroke-width="17"/>
+  <path d="M1600 288H1490q-54 0-54 54v12" stroke="#6a7b82" stroke-width="7"/>
+
+  <!-- The final band meets the catacomb ceiling in one flat slate color. -->
+  <path d="M0 337H1600V420H0Z" fill="#263b49"/>
+</svg>

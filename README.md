@@ -1,6 +1,6 @@
 # HackCWRU 2027
 
-A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, a landmark track gallery, a highway schedule, an animated landscape behind FAQ/Sponsors, and a team footer with member profiles.
+A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, a landmark track gallery, a highway schedule, a vector catacombs backdrop behind FAQs and an animated landscape behind Sponsors, and a team footer with member profiles.
 
 ## Run and build
 
@@ -89,7 +89,7 @@ Each `scheduleDays` entry has `date`, `day`, `weekday`, and an `events` array. K
 
 `scheduleContent` holds `title`, `dateRangeLabel`, `monthShort`, `monthName`, `year`, `agendaLabel`, `defaultEventTime`, `timeZoneLabel`, and `timeZoneNote`. The current defaults are `TBA` and `EST`.
 
-FAQ answers are plain text. Keep item IDs unique; blank lines separate paragraphs.
+FAQ answers are plain text. Keep item IDs unique; blank lines separate paragraphs. Each question is a native disclosure styled as a slate utility access hatch with slotted corner bolts. Opening a hatch reveals an inset answer panel, lights its amber indicator, and changes its plus indicator to a minus; the first hatch starts open, and opening another closes the previous one.
 
 ### Tracks and sponsors
 
@@ -133,7 +133,8 @@ UI code and matching CSS live together in `src/elements/`:
 | About Lake Erie boardwalk | `about.ts`, `info.css`; statistics in `src/data/site-data.ts` |
 | Landmark track gallery | `tracks-landmarks.ts`, `tracks-landmarks.css` |
 | Schedule highway and billboards | `schedule-highway.ts`, `schedule-highway.css`, `schedule-billboard.ts`; original calendar component retained in `schedule-calendars.ts/css` |
-| FAQ window | `faq.ts`, `faq.css` |
+| Road-to-underground transition | `road-to-catacombs.ts/css`; artwork in `public/backgrounds/road-to-catacombs.svg` |
+| FAQ access hatches and vector catacombs | `faq.ts`, `faq.css`; backdrop in `public/backgrounds/faq-catacombs.svg` |
 | Sponsor grid | `sponsors-grid.ts`, `sponsors-grid.css` |
 | Team footer and dialog | `team-footer.ts`, `team-footer.css` |
 | Navigation and cursor | `floating-nav.ts/css`, `pixel-cursor.ts/css` |
@@ -143,7 +144,7 @@ UI code and matching CSS live together in `src/elements/`:
 
 The homepage scroll sequence spans `500svh`: laptop, screen zoom/loading, then the blue event poster. Reduced motion displays the poster directly in `100svh`. The active illustrations are `public/hero/vector-laptop.svg` and `public/hero/cleveland-skyline.svg`. The skyline uses Cleveland-inspired Key Tower, 200 Public Square, and Terminal Tower silhouettes in the existing blue palette. Bold sans-serif title lettering has a beveled navy shadow, with compact sans-serif venue/location text and an uppercase APPLY button. Screen-overlay alignment is controlled in `scroll-hero.css`; keep its opening at x401, y158, width734, height422 within the 1536×1024 laptop illustration.
 
-The About illustration pairs a smooth vector Lake Erie sunset with four illustrated vector boats. One responsive SVG extends behind the About copy so the description and lake share a continuous sunset sky. `about.ts` draws the sunset, reflections, water, and small wooden landing; `about-boats.ts` draws the smooth boat silhouettes carrying hacker, prize, project, and institution statistics. The corner landing holds a curved Lake Erie sign with serif lettering. A ResizeObserver keeps the shared sky aligned as the description wraps or fonts load. Edit `aboutStats` in `src/data/site-data.ts` to update totals; unconfirmed values can remain TBA. The enlarged sailboat holds the prize total, and the rowboat carries the institution total. Boat values and lowercase labels use the same italic serif font as the Lake Erie sign. Boats and subtle water lines animate only while visible and motion is allowed. The scene rearranges for mobile. Its lake ends in the same deep blue as `public/landmarks/waterfront-transition.svg`, which draws a full-width foamy wave into Tracks. The highway has separate landscape and portrait SVGs in `public/backgrounds/` to preserve natural perspective on phones. FAQ and Sponsors share one sticky landscape; only its cloud and foreground-grass layers move. Their motion pauses offscreen, on an inactive page, and with reduced motion enabled. Tracks fades into the highway through a shared pale mint background; a pixel edge joins the final landscape section to the white team footer.
+The About illustration pairs a smooth vector Lake Erie sunset with four illustrated vector boats. One responsive SVG extends behind the About copy so the description and lake share a continuous sunset sky. `about.ts` draws the sunset, reflections, water, and small wooden landing; `about-boats.ts` draws the smooth boat silhouettes carrying hacker, prize, project, and institution statistics. The corner landing holds a curved Lake Erie sign with serif lettering. A ResizeObserver keeps the shared sky aligned as the description wraps or fonts load. Edit `aboutStats` in `src/data/site-data.ts` to update totals; unconfirmed values can remain TBA. The enlarged sailboat holds the prize total, and the rowboat carries the institution total. Boat values and lowercase labels use the same italic serif font as the Lake Erie sign. Boats and subtle water lines animate only while visible and motion is allowed. The scene rearranges for mobile. Its lake ends in the same deep blue as `public/landmarks/waterfront-transition.svg`, which draws a full-width foamy wave into Tracks. The highway has separate landscape and portrait SVGs in `public/backgrounds/` to preserve natural perspective on phones. A vector road cutaway and exposed pipes connect the highway to FAQ, with a slight overlap at the road edge and a matching slate ceiling below. FAQ has a static vector catacombs backdrop with receding concrete portals, pipes, and floor rails. Sponsors retains the sticky landscape; only its cloud and foreground-grass layers move. Their motion pauses offscreen, on an inactive page, and with reduced motion enabled. Tracks fades into the highway through a shared pale mint background; a pixel edge joins the final landscape section to the white team footer.
 
 ## Assets and URLs
 
