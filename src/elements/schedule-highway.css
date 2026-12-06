@@ -1,0 +1,98 @@
+#schedule.world-section { min-height: 0; background: #e7eee5; }
+
+.schedule-highway {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1600 / 1440;
+  overflow: hidden;
+  background: #e7eee5;
+  font-family: 'Avenir Next', Avenir, 'Helvetica Now Display', Helvetica, Arial, sans-serif;
+}
+.schedule-highway-scenery,
+.schedule-highway-billboards { position: absolute; inset: 0; }
+.schedule-highway-scenery { z-index: 0; pointer-events: none; user-select: none; }
+.schedule-highway-scenery img { display: block; width: 100%; height: 100%; }
+.schedule-highway-heading { position: absolute; top: clamp(110px, 8vw, 160px); left: 6%; z-index: 2; color: #25464a; }
+.schedule-highway-heading h2 { margin: 0; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.1; letter-spacing: -.045em; }
+.schedule-highway-heading p { margin: 9px 0 0; font-size: clamp(11px, 1.2vw, 16px); font-weight: 500; letter-spacing: .12em; }
+.schedule-highway-billboards { z-index: 1; }
+
+.schedule-billboard {
+  container-type: inline-size;
+  position: absolute;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  transform: perspective(1600px) rotateY(var(--billboard-angle, 10deg)) rotateZ(var(--billboard-tilt, -1deg));
+  transform-origin: center;
+  --post-position: 33%;
+}
+.schedule-billboard--near { top: 57%; left: 2%; z-index: 3; width: clamp(360px, 40vw, 640px); }
+.schedule-billboard--middle { top: 34%; right: 3%; z-index: 2; width: clamp(320px, 35vw, 560px); --billboard-angle: -12deg; --billboard-tilt: 1deg; --post-position: 55%; }
+.schedule-billboard--far { top: max(18%, 200px); left: 22%; z-index: 1; width: clamp(260px, 26vw, 416px); --billboard-angle: 8deg; }
+.schedule-billboard-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.8%;
+  border: 1px solid #6d8081;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #526264, #263e43);
+  box-shadow: 2px 5px 0 #17333940, 0 10px 20px #233e4a20;
+}
+.schedule-billboard-surface {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #849b8d #faf8ee;
+  background: #faf8ee;
+  box-shadow: inset 0 0 0 1px #d4d6ca;
+  color: #243e43;
+}
+.schedule-billboard-surface:focus-visible { outline: 3px solid #d5a34e; outline-offset: -3px; }
+.schedule-billboard-scroll-hint { position: absolute; right: 1.8%; bottom: 1.8%; left: 1.8%; padding: 18px 8px 5px; background: linear-gradient(#faf8ee00, #faf8ee 55%); color: #47625d; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-align: right; pointer-events: none; }
+.schedule-billboard-scroll-hint[hidden] { display: none; }
+
+.billboard-agenda { padding: clamp(12px, 4cqw, 23px); padding-bottom: 12px; }
+.billboard-agenda-heading { padding-bottom: clamp(10px, 2.5cqw, 15px); border-bottom: 2px solid #47625d; }
+.billboard-agenda-date { display: block; margin-bottom: 5px; color: #61736a; font-size: clamp(12px, 2.8cqw, 15px); font-weight: 500; letter-spacing: .03em; }
+.billboard-agenda-heading h3 { margin: 0; color: #2b5048; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(21px, 5.8cqw, 34px); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
+.billboard-agenda-events { margin: 0; padding: 0; list-style: none; }
+.billboard-agenda-event { --event-accent: #ae7b29; display: grid; grid-template-columns: minmax(62px, 20%) minmax(0, 1fr); gap: clamp(9px, 2.5cqw, 15px); padding: clamp(11px, 2.7cqw, 16px) 0; border-bottom: 1px solid #d8dfd3; }
+.billboard-agenda-event--green { --event-accent: #55845b; }
+.billboard-agenda-event--blue { --event-accent: #4b7b99; }
+.billboard-agenda-event--purple { --event-accent: #88709c; }
+.billboard-agenda-time { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 2px; color: #36564f; }
+.billboard-agenda-time strong { font-size: clamp(12px, 2.8cqw, 16px); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.billboard-agenda-time > span { color: #687970; font-size: 10px; letter-spacing: .08em; }
+.billboard-agenda-copy { min-width: 0; padding-left: 9px; border-left: 3px solid var(--event-accent); overflow-wrap: anywhere; }
+.billboard-agenda-copy h4 { margin: 0; font-size: clamp(13px, 3.2cqw, 18px); font-weight: 650; line-height: 1.25; }
+.billboard-agenda-copy p { margin: 5px 0 0; color: #5b6c61; font-size: clamp(12px, 2.6cqw, 14px); line-height: 1.45; }
+.schedule-billboard-post {
+  position: absolute;
+  top: 96%;
+  left: var(--post-position);
+  z-index: 0;
+  width: 4.5%;
+  height: 52%;
+  background: linear-gradient(90deg, #6c7770, #44534d 55%, #263c35);
+}
+.schedule-billboard-brace { position: absolute; top: 101%; left: 8%; z-index: 1; width: 84%; height: 6%; background: #374d47; box-shadow: 0 3px 0 #718276; }
+.schedule-billboard-ground-shadow { position: absolute; top: 143%; left: calc(var(--post-position) - 10%); width: 35%; height: 7%; border-radius: 50%; background: #213b3259; transform: skewX(-30deg); }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .schedule-billboard--far { left: 12%; }
+}
+
+@media (max-width: 760px) {
+  .schedule-highway { aspect-ratio: 720 / 2400; }
+  .schedule-highway-heading { top: 128px; left: 7%; }
+  .schedule-highway-heading h2 { font-size: 40px; }
+  .schedule-billboard--near { top: 70%; left: 2%; width: 90%; --post-position: 10%; }
+  .schedule-billboard--middle { top: 44%; right: 2%; width: 82%; --post-position: 87%; }
+  .schedule-billboard--far { top: max(18%, 210px); left: 3%; width: 74%; --post-position: 20%; }
+}

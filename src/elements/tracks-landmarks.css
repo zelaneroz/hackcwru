@@ -10,6 +10,7 @@
   z-index: 1;
   padding: calc(var(--tracks-wave-height) + 64px) clamp(20px, 5vw, 80px) 92px;
   background:
+    linear-gradient(to bottom, #e7eee500 calc(100% - 160px), #e7eee5),
     radial-gradient(ellipse at 0 100%, #cedfc999, transparent 60%),
     repeating-radial-gradient(ellipse at 105% -25%, transparent 0 100px, #ffffff47 102px 105px, transparent 107px 180px);
 }

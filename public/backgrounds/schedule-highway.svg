@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1440" viewBox="0 160 1600 1440" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="highway-sky" x1="0" y1="160" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7eee5"/><stop offset="1" stop-color="#e6eee6"/>
+    </linearGradient>
+    <linearGradient id="highway-grass" x1="0" y1="340" x2="0" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#91aa7b"/><stop offset=".55" stop-color="#7c9b63"/><stop offset="1" stop-color="#658652"/>
+    </linearGradient>
+    <linearGradient id="highway-asphalt" x1="0" y1="340" x2="0" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c8a89"/><stop offset=".35" stop-color="#697777"/><stop offset="1" stop-color="#424f54"/>
+    </linearGradient>
+    <g id="highway-tree">
+      <path d="M-6-61H6V0H-6Z" fill="#6f7760"/>
+      <path d="M0-141C-33-140-50-117-48-97-74-86-67-49-40-46-25-27 18-29 31-44 65-43 78-76 57-95 59-125 35-146 0-141Z" fill="#4e7256"/>
+      <path d="M-27-128C-43-119-48-105-46-94-66-83-60-57-41-52-26-43-3-47 8-59-11-59-18-74-14-87-37-88-43-109-27-128Z" fill="#648565"/>
+    </g>
+    <g id="highway-shrub">
+      <path d="M-35 0q-8-23 14-28 10-23 30-9 30-7 33 19Q57-8 47 0Z" fill="#63845c"/>
+    </g>
+  </defs>
+
+  <!-- The road and every perspective ray meet at (800, 340). -->
+  <rect width="1600" height="365" fill="url(#highway-sky)"/>
+  <path d="M0 330Q170 242 355 301T714 317Q850 267 1026 309T1331 296Q1480 259 1600 298V414H0Z" fill="#a7bbb0"/>
+  <path d="M0 364Q279 310 800 340q538-32 800-4v1264H0Z" fill="url(#highway-grass)"/>
+  <path d="M0 452Q278 356 772 347L281 1600H0Z" fill="#9ab37d" opacity=".42"/>
+  <path d="M1600 448Q1323 357 828 347l491 1253h281Z" fill="#537d52" opacity=".16"/>
+  <path d="M0 847q171-97 420-87m760-45q242 2 420 64" stroke="#d5dfb0" stroke-width="3" opacity=".24"/>
+  <path d="M0 1438q92-41 224-31m1181-62q120 8 195 39" stroke="#cad6a3" stroke-width="4" opacity=".25"/>
+
+  <!-- Pale paved shoulders follow the same vanishing point as the carriageway. -->
+  <path d="M781 340H819L1479 1600H121Z" fill="#a6af9d"/>
+  <path d="M785 340H815L1440 1600H160Z" fill="url(#highway-asphalt)"/>
+  <path d="M791 340H809L1199 1600H401Z" fill="#788283" opacity=".1"/>
+  <path d="M784 342 174 1600M816 342 1426 1600" stroke="#f2eed9" stroke-width="6"/>
+
+  <!-- Double center lines and lane dashes widen naturally toward the viewer. -->
+  <path d="M799.5 340 789 1600H797L799.9 340ZM800.1 340 803 1600H811L800.5 340Z" fill="#efcf79"/>
+  <path d="M796.81 351H797.61L796.59 355H795.79ZM792.49 368H793.29L791.77 374H790.97ZM786.14 393H786.94L784.40 403H783.60ZM776.49 431H777.29L773.25 447H772.40ZM762.86 484H764.00L757.25 511H755.89ZM743.00 561H744.75L734.25 603H732.16ZM714.88 670H717.50L701.75 733H698.63ZM675.16 824H679.00L657.00 912H652.46ZM621.25 1033H626.75L596.75 1153H590.30ZM545.93 1325H553.75L510.00 1500H500.79Z" fill="#f4f0dc"/>
+  <path d="M802.39 351H803.19L804.21 355H803.41ZM806.71 368H807.51L809.03 374H808.23ZM813.06 393H813.86L816.40 403H815.60ZM822.71 431H823.51L827.60 447H826.75ZM836.00 484H837.14L844.11 511H842.75ZM855.25 561H857.00L867.84 603H865.75ZM882.50 670H885.12L901.37 733H898.25ZM921.00 824H924.84L947.54 912H943.00ZM973.25 1033H978.75L1009.70 1153H1003.25ZM1046.25 1325H1054.07L1099.21 1500H1090.00Z" fill="#f4f0dc"/>
+
+  <!-- Soft pavement seams and long edge shadows give the near road some depth. -->
+  <path d="M647 839 418 1561M958 871l232 691" stroke="#243d45" stroke-width="2" opacity=".12"/>
+  <path d="M760 402 208 1592M840 402l552 1190" stroke="#e7ead7" stroke-width="2" opacity=".13"/>
+
+  <!-- Trees stay at the outer margins, leaving clear roadside space for HTML billboards. -->
+  <use href="#highway-tree" transform="translate(55 685) scale(.75)"/>
+  <use href="#highway-tree" transform="translate(126 878) scale(.85)"/>
+  <use href="#highway-tree" transform="translate(-101 1270) scale(1.9)"/>
+  <use href="#highway-tree" transform="translate(-126 1582) scale(2.5)"/>
+  <use href="#highway-tree" transform="translate(1540 670) scale(.75)"/>
+  <use href="#highway-tree" transform="translate(1637 1025) scale(1.4)"/>
+  <use href="#highway-tree" transform="translate(1710 1497) scale(2.4)"/>
+  <use href="#highway-shrub" transform="translate(63 1060) scale(.8)"/>
+  <use href="#highway-shrub" transform="translate(1531 1150) scale(1.1)"/>
+  <use href="#highway-shrub" transform="translate(40 1520) scale(1.45)"/>
+
+  <!-- Slim guardrails, whose posts grow and separate with distance. -->
+  <path d="M758.41 397.00h1.68v9.58h-1.68ZM738.24 432.00h1.79v11.16h-1.79ZM710.01 481.00h1.95v13.38h-1.95ZM670.25 550.00h2.17v16.50h-2.17ZM614.94 646.00h2.47v20.84h-2.47ZM537.73 780.00h2.90v26.90h-2.90ZM430.55 966.00h3.49v35.32h-3.49ZM281.90 1224.00h4.31v46.99h-4.31ZM85.42 1565.00h5.39v62.42h-5.39Z" fill="#677971"/>
+  <path d="M759.25 397 68.00 1568" stroke="#d3d9c7" stroke-width="5"/>
+  <path d="M759.25 401 68.00 1579" stroke="#74867b" stroke-width="3"/>
+  <path d="M839.91 397.00h1.68v9.58h-1.68ZM859.97 432.00h1.79v11.16h-1.79ZM888.05 481.00h1.95v13.38h-1.95ZM927.58 550.00h2.17v16.50h-2.17ZM982.59 646.00h2.47v20.84h-2.47ZM1059.38 780.00h2.90v26.90h-2.90ZM1165.96 966.00h3.49v35.32h-3.49ZM1313.80 1224.00h4.31v46.99h-4.31ZM1509.19 1565.00h5.39v62.42h-5.39Z" fill="#677971"/>
+  <path d="M840.75 397 1532.00 1568" stroke="#d3d9c7" stroke-width="5"/>
+  <path d="M840.75 401 1532.00 1579" stroke="#74867b" stroke-width="3"/>
+</svg>

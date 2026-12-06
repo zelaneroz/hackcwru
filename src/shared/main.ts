@@ -1,6 +1,6 @@
 import { mountFloatingNav } from '../elements/floating-nav'
 import { mountTracksLandmarks } from '../elements/tracks-landmarks'
-import { mountScheduleCalendars } from '../elements/schedule-calendars'
+import { mountScheduleHighway } from '../elements/schedule-highway'
 import { mountFAQ } from '../elements/faq'
 import { mountSponsorsGrid } from '../elements/sponsors-grid'
 import { mountTeamFooter } from '../elements/team-footer'
@@ -44,7 +44,7 @@ function renderSection(section: (typeof sections)[number]) {
 
 app.innerHTML = `
   <main class="world-scroll-container" aria-label="${siteTitle}">
-    ${sections.slice(0, 3).map(renderSection).join('')}
+    ${sections.slice(0, 4).map(renderSection).join('')}
     <div class="bliss-chapter">
       <div class="bliss-chapter-backdrop" aria-hidden="true">
         <span class="bliss-chapter-clouds"></span>
@@ -52,7 +52,7 @@ app.innerHTML = `
         <span class="bliss-chapter-wash"></span>
       </div>
       <div class="bliss-chapter-content">
-        ${sections.slice(3).map(renderSection).join('')}
+        ${sections.slice(4).map(renderSection).join('')}
       </div>
     </div>
   </main>
@@ -66,7 +66,7 @@ const navigation = mountFloatingNav(app, {
   registrationUrl,
 })
 const trackGallery = mountTracksLandmarks(app.querySelector<HTMLElement>('#tracks')!)
-const calendars = mountScheduleCalendars(app.querySelector<HTMLElement>('#schedule')!)
+const scheduleHighway = mountScheduleHighway(app.querySelector<HTMLElement>('#schedule')!)
 const faq = mountFAQ(app.querySelector<HTMLElement>('#faq')!)
 const sponsorsGrid = mountSponsorsGrid(app.querySelector<HTMLElement>('#sponsors')!)
 const blissMotion = mountBlissMotion(app.querySelector<HTMLElement>('.bliss-chapter')!)
@@ -79,7 +79,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   teamFooter.destroy()
   sponsorsGrid.destroy()
   faq.destroy()
-  calendars.destroy()
+  scheduleHighway.destroy()
   trackGallery.destroy()
   navigation.destroy()
 })

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="2400" viewBox="0 200 720 2400" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="mobile-highway-sky" x1="0" y1="200" x2="0" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#e7eee5"/><stop offset="1" stop-color="#e6eee6"/></linearGradient>
+    <linearGradient id="mobile-highway-grass" x1="0" y1="400" x2="0" y2="2600" gradientUnits="userSpaceOnUse"><stop stop-color="#91aa7b"/><stop offset=".55" stop-color="#7c9b63"/><stop offset="1" stop-color="#658652"/></linearGradient>
+    <linearGradient id="mobile-highway-asphalt" x1="0" y1="400" x2="0" y2="2600" gradientUnits="userSpaceOnUse"><stop stop-color="#7c8a89"/><stop offset=".35" stop-color="#697777"/><stop offset="1" stop-color="#424f54"/></linearGradient>
+    <g id="highway-tree">
+      <path d="M-6-61H6V0H-6Z" fill="#6f7760"/>
+      <path d="M0-141C-33-140-50-117-48-97-74-86-67-49-40-46-25-27 18-29 31-44 65-43 78-76 57-95 59-125 35-146 0-141Z" fill="#4e7256"/>
+      <path d="M-27-128C-43-119-48-105-46-94-66-83-60-57-41-52-26-43-3-47 8-59-11-59-18-74-14-87-37-88-43-109-27-128Z" fill="#648565"/>
+    </g>
+    <g id="highway-shrub">
+      <path d="M-35 0q-8-23 14-28 10-23 30-9 30-7 33 19Q57-8 47 0Z" fill="#63845c"/>
+    </g>
+  </defs>
+  <!-- Native portrait composition: the vanishing point is (360, 400). -->
+  <rect width="720" height="430" fill="url(#mobile-highway-sky)"/>
+  <path d="M0 390Q102 314 206 361T410 374q135-71 310-20v131H0Z" fill="#a7bbb0"/>
+  <path d="M0 424q185-51 360-24 203-43 360 0v2200H0Z" fill="url(#mobile-highway-grass)"/>
+  <path d="M0 555q148-107 342-149L120 2600H0Z" fill="#9ab37d" opacity=".42"/>
+  <path d="M720 554Q554 446 378 405L600 2600h120Z" fill="#537d52" opacity=".16"/>
+  <path d="M0 970q37-28 78-31m563 104q44-3 79 22M0 1811q31-19 64-20m607 118q24 1 49 12" stroke="#d5dfb0" stroke-width="3" opacity=".22"/>
+
+  <!-- The centerline, shoulders, lane dividers and guardrails share one perspective. -->
+  <path d="M348 400H372L670 2600H50Z" fill="#a6af9d"/>
+  <path d="M350 400H370L645 2600H75Z" fill="url(#mobile-highway-asphalt)"/>
+  <path d="M355 400H365L533 2600H187Z" fill="#788283" opacity=".1"/>
+  <path d="M350 402 83 2600M370 402 637 2600" stroke="#f2eed9" stroke-width="4"/>
+  <path d="M359.7 400 354 2600H358L359.95 400ZM360.05 400 362 2600H366L360.3 400Z" fill="#efcf79"/>
+  <path d="M358.48 418H359.18L358.73 425H358.03ZM356.61 447H357.31L356.53 459H355.83ZM353.63 493H354.33L353.03 513H352.33ZM349.03 564H349.73L347.65 596H346.95ZM342.08 670H342.94L339.91 718H338.90ZM331.80 825H333.15L328.60 897H327.02ZM317.26 1044H319.31L312.74 1148H310.36ZM297.62 1340H300.61L291.38 1486H287.93ZM271.40 1735H275.65L263.33 1930H258.46ZM237.56 2245H243.43L226.69 2510H219.97Z" fill="#f4f0dc"/>
+  <path d="M360.82 418H361.52L361.97 425H361.27ZM362.69 447H363.39L364.17 459H363.47ZM365.67 493H366.37L367.67 513H366.97ZM370.27 564H370.97L373.05 596H372.35ZM377.06 670H377.92L381.10 718H380.09ZM386.85 825H388.20L392.98 897H391.40ZM400.69 1044H402.74L409.64 1148H407.26ZM419.39 1340H422.38L432.07 1486H428.62ZM444.35 1735H448.60L461.54 1930H456.67ZM476.57 2245H482.44L500.03 2510H493.31Z" fill="#f4f0dc"/>
+
+  <path d="M302 1130 201 2540M425 1234l99 1310" stroke="#243d45" stroke-width="1.5" opacity=".12"/>
+  <use href="#highway-tree" transform="translate(-27 1129) scale(.8)"/>
+  <use href="#highway-tree" transform="translate(762 1194) scale(.95)"/>
+  <use href="#highway-tree" transform="translate(779 1824) scale(1.25)"/>
+  <use href="#highway-tree" transform="translate(-92 2460) scale(1.8)"/>
+  <use href="#highway-tree" transform="translate(844 2591) scale(2)"/>
+  <use href="#highway-shrub" transform="translate(6 1600) scale(.65)"/>
+  <use href="#highway-shrub" transform="translate(711 2190) scale(.85)"/>
+  <path d="M349.56 452h1.28v6.11h-1.28ZM339.92 516h1.37v7.48h-1.37ZM325.90 609h1.50v9.46h-1.50ZM305.55 744h1.70v12.35h-1.70ZM276.01 940h1.99v16.54h-1.99ZM232.90 1226h2.40v22.65h-2.40ZM170.50 1640h3.00v31.49h-3.00ZM80.06 2240h3.88v44.31h-3.88ZM33.49 2549h4.33v50.91h-4.33Z" fill="#677971"/>
+  <path d="M350.20 452 28 2549" stroke="#d3d9c7" stroke-width="3.5"/>
+  <path d="M350.20 456 28 2556" stroke="#74867b" stroke-width="2"/>
+  <path d="M369.16 452h1.28v6.11h-1.28ZM378.72 516h1.37v7.48h-1.37ZM392.60 609h1.50v9.46h-1.50ZM412.75 744h1.70v12.35h-1.70ZM442.01 940h1.99v16.54h-1.99ZM484.70 1226h2.40v22.65h-2.40ZM546.50 1640h3.00v31.49h-3.00ZM636.06 2240h3.88v44.31h-3.88ZM682.19 2549h4.33v50.91h-4.33Z" fill="#677971"/>
+  <path d="M369.80 452 692 2549" stroke="#d3d9c7" stroke-width="3.5"/>
+  <path d="M369.80 456 692 2556" stroke="#74867b" stroke-width="2"/>
+</svg>

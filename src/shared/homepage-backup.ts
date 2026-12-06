@@ -1,6 +1,6 @@
 import { mountFloatingNav } from '../elements/floating-nav'
 import { mountTracksLandmarks } from '../elements/tracks-landmarks'
-import { mountScheduleCalendars } from '../elements/schedule-calendars'
+import { mountScheduleHighway } from '../elements/schedule-highway'
 import { mountFAQ } from '../elements/faq'
 import { mountSponsorsGrid } from '../elements/sponsors-grid'
 import { mountTeamFooter } from '../elements/team-footer'
@@ -66,7 +66,7 @@ const navigation = mountFloatingNav(app, {
   registrationUrl,
 })
 const trackGallery = mountTracksLandmarks(app.querySelector<HTMLElement>('#tracks')!)
-const calendars = mountScheduleCalendars(app.querySelector<HTMLElement>('#schedule')!)
+const scheduleHighway = mountScheduleHighway(app.querySelector<HTMLElement>('#schedule')!)
 const faq = mountFAQ(app.querySelector<HTMLElement>('#faq')!)
 const sponsorsGrid = mountSponsorsGrid(app.querySelector<HTMLElement>('#sponsors')!)
 const pixelCursor = mountPixelCursor()
@@ -76,7 +76,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   teamFooter.destroy()
   sponsorsGrid.destroy()
   faq.destroy()
-  calendars.destroy()
+  scheduleHighway.destroy()
   trackGallery.destroy()
   navigation.destroy()
 })

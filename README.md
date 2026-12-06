@@ -1,6 +1,6 @@
 # HackCWRU 2027
 
-A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, a landmark track gallery, an animated landscape behind Schedule/FAQ/Sponsors, and a team footer with member profiles.
+A TypeScript and Vite site with a vector-laptop opening, a blue Cleveland skyline poster, a landmark track gallery, a highway schedule, an animated landscape behind FAQ/Sponsors, and a team footer with member profiles.
 
 ## Run and build
 
@@ -43,7 +43,7 @@ public/           Fonts, images, SVG artwork, and music
 | --- | --- | --- |
 | Event name/year, homepage date and venue, About paragraph | [src/data/site-data.ts](src/data/site-data.ts) | `siteContent` |
 | Apply destination | [src/data/site-data.ts](src/data/site-data.ts) | `registrationUrl` |
-| Calendar dates, events, and labels | [src/data/schedule-data.ts](src/data/schedule-data.ts) | `scheduleDays`, `scheduleContent` |
+| Billboard schedule dates, events, and labels | [src/data/schedule-data.ts](src/data/schedule-data.ts) | `scheduleDays`, `scheduleContent` |
 | FAQ questions and answers | [src/data/faq-data.ts](src/data/faq-data.ts) | `faqContent.items` |
 | Track descriptions, prizes, and landmarks | [src/data/tracks-data.ts](src/data/tracks-data.ts) | `hackTracks` |
 | Sponsor logos, sizes, and website links | [src/data/sponsors-data.ts](src/data/sponsors-data.ts) | `sponsors` |
@@ -64,26 +64,30 @@ Use the complete destination URL. This updates the current page's navigation and
 
 ### Dates to review
 
-The current sources contain different dates; this reorganization preserves them:
+The homepage and schedule share the current event dates. The retained FAQ introduction still contains an older date:
 
 | Location | Current date | Source |
 | --- | --- | --- |
-| Homepage poster | Jan 25–27, 2027 | `siteContent.heroDateLabel` |
-| Calendar | Jan 22–24, 2027 | `scheduleDays`, `scheduleContent` |
+| Homepage poster | Jan 21–24, 2027 | `siteContent.heroDateLabel` |
+| Billboard schedule | Jan 21–24, 2027 | `scheduleDays`, `scheduleContent` |
 | Retained FAQ introduction (currently not displayed) | February 13–15, 2026 | `faqContent.introduction` |
 
-Changing the homepage date does not change the calendar or FAQ. When the event dates are confirmed, update the corresponding records together.
+Changing the homepage date does not change the schedule or FAQ. Update the corresponding records together when event dates change.
 
 1. Set `siteContent.heroDateLabel` in `src/data/site-data.ts` for the poster. Change `eventYear` there when changing years.
 2. In `src/data/schedule-data.ts`, update `scheduleContent.dateRangeLabel`, `monthShort`, `monthName`, and `year`. Update each `scheduleDays` entry's `date` (`YYYY-MM-DD`), `day`, and `weekday` to match.
 3. Review date references in `faqContent.items` and the retained `introduction` in `src/data/faq-data.ts`.
 4. When changing the event year, update the static `<title>` and metadata in `index.html`, `homepage-backup.html`, and `tracks.html` as applicable.
 
-### Calendar and FAQ
+### Schedule highway, calendar data, and FAQ
+
+The active Schedule section shows the three `scheduleDays` groups on independent HTML billboards along a perspective highway: Sunday, January 24 on the near-left sign; Friday and Saturday, January 22–23 on the middle-right sign; and Thursday, January 21 on the far-left sign. Each sign displays the day's events, times, and details. Edit the schedule data to update the displayed agenda on both the active homepage and backup route.
+
+`src/elements/schedule-billboard.ts` exposes each independent `surface` plus `setContent(node)` and `destroy()`. `schedule-highway.ts` composes the scene and returns the three billboard handles. Billboard faces are not part of either highway SVG. The original desktop calendar-window component remains in `schedule-calendars.ts/css` but is not mounted.
 
 Each `scheduleDays` entry has `date`, `day`, `weekday`, and an `events` array. Keep the machine-readable date, visible day, and weekday consistent. Events have `title`, `detail`, and a `color` of `amber`, `green`, `blue`, or `purple`; optional `time` and `timeZone` override the defaults.
 
-`scheduleContent` holds `title`, `dateRangeLabel`, `monthShort`, `monthName`, `year`, `previewLabel`, `agendaLabel`, `defaultEventTime`, `timeZoneLabel`, and `timeZoneNote`. The current defaults are `TBA` and `EST`.
+`scheduleContent` holds `title`, `dateRangeLabel`, `monthShort`, `monthName`, `year`, `agendaLabel`, `defaultEventTime`, `timeZoneLabel`, and `timeZoneNote`. The current defaults are `TBA` and `EST`.
 
 FAQ answers are plain text. Keep item IDs unique; blank lines separate paragraphs.
 
@@ -128,7 +132,7 @@ UI code and matching CSS live together in `src/elements/`:
 | Laptop opening, loader, and event poster | `scroll-hero.ts`, `scroll-hero.css`; pure calculations in `src/shared/scroll-hero-state.ts` |
 | About Lake Erie boardwalk | `about.ts`, `info.css`; statistics in `src/data/site-data.ts` |
 | Landmark track gallery | `tracks-landmarks.ts`, `tracks-landmarks.css` |
-| Calendars | `schedule-calendars.ts`, `schedule-calendars.css` |
+| Schedule highway and billboards | `schedule-highway.ts`, `schedule-highway.css`, `schedule-billboard.ts`; original calendar component retained in `schedule-calendars.ts/css` |
 | FAQ window | `faq.ts`, `faq.css` |
 | Sponsor grid | `sponsors-grid.ts`, `sponsors-grid.css` |
 | Team footer and dialog | `team-footer.ts`, `team-footer.css` |
@@ -139,7 +143,7 @@ UI code and matching CSS live together in `src/elements/`:
 
 The homepage scroll sequence spans `500svh`: laptop, screen zoom/loading, then the blue event poster. Reduced motion displays the poster directly in `100svh`. The active illustrations are `public/hero/vector-laptop.svg` and `public/hero/cleveland-skyline.svg`. The skyline uses Cleveland-inspired Key Tower, 200 Public Square, and Terminal Tower silhouettes in the existing blue palette. Bold sans-serif title lettering has a beveled navy shadow, with compact sans-serif venue/location text and an uppercase APPLY button. Screen-overlay alignment is controlled in `scroll-hero.css`; keep its opening at x401, y158, width734, height422 within the 1536×1024 laptop illustration.
 
-The About illustration pairs a smooth vector Lake Erie sunset with four illustrated vector boats. One responsive SVG extends behind the About copy so the description and lake share a continuous sunset sky. `about.ts` draws the sunset, reflections, water, and small wooden landing; `about-boats.ts` draws the smooth boat silhouettes carrying hacker, prize, project, and institution statistics. The corner landing holds a curved Lake Erie sign with serif lettering. A ResizeObserver keeps the shared sky aligned as the description wraps or fonts load. Edit `aboutStats` in `src/data/site-data.ts` to update totals; unconfirmed values can remain TBA. The enlarged sailboat holds the prize total, and the rowboat carries the institution total. Boat values and lowercase labels use the same italic serif font as the Lake Erie sign. Boats and subtle water lines animate only while visible and motion is allowed. The scene rearranges for mobile. Schedule, FAQ, and Sponsors share one sticky landscape; only its cloud and foreground-grass layers move. Their motion pauses offscreen, on an inactive page, and with reduced motion enabled. Pixel edges join Tracks to the landscape and the landscape to the white team footer.
+The About illustration pairs a smooth vector Lake Erie sunset with four illustrated vector boats. One responsive SVG extends behind the About copy so the description and lake share a continuous sunset sky. `about.ts` draws the sunset, reflections, water, and small wooden landing; `about-boats.ts` draws the smooth boat silhouettes carrying hacker, prize, project, and institution statistics. The corner landing holds a curved Lake Erie sign with serif lettering. A ResizeObserver keeps the shared sky aligned as the description wraps or fonts load. Edit `aboutStats` in `src/data/site-data.ts` to update totals; unconfirmed values can remain TBA. The enlarged sailboat holds the prize total, and the rowboat carries the institution total. Boat values and lowercase labels use the same italic serif font as the Lake Erie sign. Boats and subtle water lines animate only while visible and motion is allowed. The scene rearranges for mobile. Its lake ends in the same deep blue as `public/landmarks/waterfront-transition.svg`, which draws a full-width foamy wave into Tracks. The highway has separate landscape and portrait SVGs in `public/backgrounds/` to preserve natural perspective on phones. FAQ and Sponsors share one sticky landscape; only its cloud and foreground-grass layers move. Their motion pauses offscreen, on an inactive page, and with reduced motion enabled. Tracks fades into the highway through a shared pale mint background; a pixel edge joins the final landscape section to the white team footer.
 
 ## Assets and URLs
 
