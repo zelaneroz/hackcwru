@@ -12,8 +12,8 @@ export function mountFloatingNav(host: HTMLElement, options: FloatingNavOptions)
   nav.setAttribute('aria-label', 'Primary navigation')
   nav.innerHTML = `
     <div class="floating-nav-items">
-      <a class="floating-nav-link" href="#info" data-nav-section="info"><span>About</span></a>
       <a class="floating-nav-link" href="#tracks" data-nav-section="tracks"><span>Tracks &amp; Prizes</span></a>
+      <a class="floating-nav-link" href="#schedule" data-nav-section="schedule"><span>Schedule</span></a>
       <a class="floating-nav-link floating-nav-register" target="_blank" rel="noopener noreferrer" aria-label="Apply (opens in a new tab)"><span>Apply</span></a>
       <a class="floating-nav-link" href="#faq" data-nav-section="faq"><span>FAQs</span></a>
       <a class="floating-nav-link" href="#sponsors" data-nav-section="sponsors"><span>Sponsors</span></a>

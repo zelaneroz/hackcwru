@@ -42,10 +42,11 @@
   letter-spacing: -.045em;
 }
 .tracks-landmarks-header p { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #537269; }
-.tracks-landmarks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 36px); }
+.tracks-landmarks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2vw, 30px); }
 .landmark-card { min-width: 0; --card-sky: #d6e5e8; }
 .landmark-card[data-track-id='hardware'] { --card-sky: #eddbbe; }
-.landmark-card[data-track-id='special'] { --card-sky: #d9e1d0; }
+.landmark-card[data-track-id='taruvibase'] { --card-sky: #cfe0e2; }
+.landmark-card[data-track-id='anycubic-maker'] { --card-sky: #dde2ee; }
 
 .landmark-card-visual {
   position: relative;
@@ -95,6 +96,9 @@
   user-select: none;
   transition: transform 350ms ease, filter 250ms ease;
 }
+.landmark-card[data-kind='prize'] .landmark-card-visual::before { content: none; }
+/* Sponsor logos sit large and centered on the poster instead of along the bottom like landmarks. */
+.landmark-card[data-kind='prize'] .landmark-card-image { top: 50%; bottom: auto; left: 50%; width: 86%; max-height: 60%; object-fit: contain; translate: -50% -50%; }
 .landmark-card-number {
   position: absolute;
   top: 24px;
@@ -166,6 +170,11 @@
 .landmark-card-details dl { margin: 0; font-size: 15px; line-height: 1.5; }
 .landmark-card-details dt { font-weight: 700; }
 .landmark-card-details dd { margin: 4px 0 14px; }
+.landmark-card-details dt + dt { margin-top: 10px; }
+.landmark-card-link { display: inline-block; margin-top: 22px; color: #fff9e8; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: #e7d09e; text-underline-offset: 4px; }
+.landmark-card-link::after { content: ' ↗'; }
+.landmark-card-link:hover { color: #e7d09e; }
+.landmark-card-link:focus-visible { outline: 2px solid #fff9e8; outline-offset: 3px; border-radius: 2px; }
 .landmark-card[data-expanded='true'] .landmark-card-details { opacity: 1; visibility: visible; pointer-events: auto; }
 .landmark-card[data-expanded='true'] .landmark-card-image { transform: scale(1.025); filter: saturate(.7); }
 .landmark-card[data-expanded='true'] .landmark-card-cue { color: #fff9e8; border-color: #fff9e86b; background: transparent; }
@@ -176,10 +185,18 @@
   .landmark-card:hover .landmark-card-visual { translate: 0 -5px; box-shadow: 0 14px 22px #214c481a; }
 }
 
-@media (max-width: 1000px) and (min-width: 761px) {
+/* Four narrow columns: tighten the details panel so its copy fits without scrolling. */
+@media (min-width: 1181px) {
+  .landmark-card-details { padding: 56px 22px 26px; }
+  .landmark-card-details h4 { margin-bottom: 14px; font-size: 28px; }
+  .landmark-card-title { font-size: 30px; }
+  .landmark-card-description { font-size: 15px; }
+  .landmark-card-details li, .landmark-card-details dl { font-size: 14px; }
+}
+@media (max-width: 1180px) and (min-width: 761px) {
   .tracks-landmarks-stage { padding-inline: 24px; }
-  .tracks-landmarks-grid { gap: 18px; }
-  .landmark-card-visual { min-height: 520px; }
+  .tracks-landmarks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; margin-inline: auto; gap: 28px; }
+  .landmark-card-visual { min-height: 480px; }
   .landmark-card-details { padding-inline: 20px; }
   .landmark-card-details h4 { font-size: 29px; }
   .landmark-card-description { font-size: 15px; }

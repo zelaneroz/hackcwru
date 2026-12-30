@@ -8,20 +8,25 @@
   font: 500 15px/1 'Avenir Next', Avenir, 'Helvetica Now Display', Helvetica, Arial, sans-serif;
 }
 
+/* Five equal columns keep Apply (the middle link) at the exact center of the bar. */
 .floating-nav-items {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
+  justify-items: center;
   gap: 12px;
   max-width: 1600px;
   margin-inline: auto;
 }
+.floating-nav-items > :first-child { justify-self: start; }
+.floating-nav-items > :last-child { justify-self: end; }
 
 .floating-nav-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 88px;
+  max-width: 100%;
   min-height: 40px;
   padding: 5px 12px;
   border: 1.5px solid #000;
@@ -36,24 +41,38 @@
 }
 
 .floating-nav-link[data-nav-section='tracks'] { min-width: 146px; }
+.floating-nav-link[data-nav-section='schedule'],
 .floating-nav-link[data-nav-section='sponsors'] { min-width: 94px; }
 .floating-nav-register { background: #0b64c6; color: #fff; }
 .floating-nav-link:is(:hover, [aria-current='location']) { border-color: #0b64c6; color: #0b64c6; }
 .floating-nav-register:hover { border-color: #000; background: #83a251; color: #000; }
 .floating-nav-link:focus-visible { outline: 2px solid #0b64c6; outline-offset: 5px; }
 
+/* Narrower screens: every pill fills its column, so all five stay on one row with Apply centered. */
+@media (max-width: 860px) {
+  .floating-nav-items,
+  .floating-nav-items > :first-child,
+  .floating-nav-items > :last-child { justify-items: stretch; justify-self: stretch; }
+  .floating-nav-link,
+  .floating-nav-link[data-nav-section] { min-width: 0; padding-inline: 8px; }
+}
+
 @media (max-width: 700px) {
   .floating-nav { padding-inline: max(20px, env(safe-area-inset-left)); font-size: 14px; }
   .floating-nav-items { gap: 8px; }
   .floating-nav-link,
-  .floating-nav-link[data-nav-section] { min-width: 0; min-height: 44px; padding-inline: 12px; }
+  .floating-nav-link[data-nav-section] { min-height: 44px; }
+  .floating-nav-link[data-nav-section='tracks'] { white-space: normal; line-height: 1.15; }
 }
 
 @media (max-width: 560px) {
-  .floating-nav { padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); font-size: 13px; }
-  .floating-nav-items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 8px; }
+  .floating-nav { padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); font-size: 13px; }
+  .floating-nav-items { gap: 6px; }
   .floating-nav-link,
-  .floating-nav-link[data-nav-section] { grid-column: span 2; min-height: 44px; padding-inline: 4px; }
-  .floating-nav-link[data-nav-section='tracks'] { white-space: normal; line-height: 1.15; }
-  .floating-nav-link:nth-child(n + 4) { grid-column: span 3; }
+  .floating-nav-link[data-nav-section] { padding-inline: 3px; }
+}
+
+@media (max-width: 360px) {
+  .floating-nav-items { gap: 4px; }
+  .floating-nav-link { font-size: 12px; letter-spacing: -.01em; }
 }

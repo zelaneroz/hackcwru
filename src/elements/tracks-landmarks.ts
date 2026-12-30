@@ -11,8 +11,8 @@ export function mountTracksLandmarks(host: HTMLElement): { destroy(): void } {
   stage.innerHTML = `
     <section class="tracks-landmarks" aria-labelledby="${prefix}-title">
       <header class="tracks-landmarks-header">
-        <h2 id="${prefix}-title">Tracks</h2>
-        <p>Hover or tap a landmark to explore.</p>
+        <h2 id="${prefix}-title">Tracks &amp; Prizes</h2>
+        <p>Hover or tap a card to explore.</p>
       </header>
       <div class="tracks-landmarks-grid"></div>
     </section>
@@ -31,12 +31,13 @@ export function mountTracksLandmarks(host: HTMLElement): { destroy(): void } {
     const card = document.createElement('article')
     card.className = 'landmark-card'
     card.dataset.trackId = track.id
+    card.dataset.kind = track.kind
     card.dataset.expanded = 'false'
     card.innerHTML = `
       <div class="landmark-card-visual">
         <button type="button" class="landmark-card-trigger" aria-expanded="false" aria-controls="${detailsId}" aria-labelledby="${titleId} ${hintId}">
           <img class="landmark-card-image" width="1000" height="800" decoding="async" draggable="false">
-          <span class="landmark-card-number" aria-hidden="true">0${index + 1}</span>
+          <span class="landmark-card-number" aria-hidden="true">${track.kind === 'prize' ? 'Prize' : 'Track'}</span>
           <span class="landmark-card-cue" aria-hidden="true">+</span>
           <span class="landmark-card-hint" id="${hintId}">Show details</span>
         </button>
@@ -88,10 +89,25 @@ export function mountTracksLandmarks(host: HTMLElement): { destroy(): void } {
         const award = document.createElement('dt')
         const description = document.createElement('dd')
         award.textContent = prize.award
-        description.textContent = prize.details
-        list.append(award, description)
+        list.append(award)
+        if (prize.details) {
+          description.textContent = prize.details
+          list.append(description)
+        }
       }
       content.append(heading, list)
+    }
+    if (track.link) {
+      const link = document.createElement('a')
+      link.className = 'landmark-card-link'
+      link.href = track.link.url
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = track.link.label
+      link.setAttribute('aria-label', `${track.link.label} (opens in a new tab)`)
+      // Let the link open without the click also toggling the card closed.
+      link.addEventListener('click', event => event.stopPropagation(), { signal })
+      content.append(link)
     }
 
     let open = false
