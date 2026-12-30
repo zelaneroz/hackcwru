@@ -1,51 +1,52 @@
 import './sponsors-grid.css'
-import { sponsors as defaultSponsors, type Sponsor } from '../data/sponsors-data'
+import { sponsors as defaultSponsors, sponsorTiers, type Sponsor } from '../data/sponsors-data'
 
 let instance = 0
 
-/** Reusable stone display plaques; all logos and sizes come from sponsor data. */
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag)
+  node.className = className
+  if (text !== undefined) node.textContent = text
+  return node
+}
+
+/** Stone display plaques grouped by tier; all logos and copy come from sponsor data. */
 export function mountSponsorsGrid(host: HTMLElement, sponsors: readonly Sponsor[] = defaultSponsors): { destroy(): void } {
-  const stage = document.createElement('div')
-  stage.className = 'sponsors-grid-stage'
-  const heading = document.createElement('h2')
-  heading.className = 'sponsors-grid-title'
-  heading.id = `sponsors-grid-${++instance}-title`
-  heading.textContent = 'Thanks to our sponsors!'
-  const grid = document.createElement('ul')
-  grid.className = 'sponsors-grid'
-  grid.setAttribute('aria-labelledby', heading.id)
+  const id = ++instance
+  const stage = el('div', 'sponsors-grid-stage')
+  const heading = el('h2', 'sponsors-grid-title', 'Thanks to our sponsors!')
+  heading.id = `sponsors-grid-${id}-title`
+  stage.append(heading)
   const events = new AbortController()
-  const plaqueTemplate = document.createElement('template')
-  plaqueTemplate.innerHTML = `
-    <div class="sponsor-plaque">
-      <div class="sponsor-plaque-mounts" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div class="sponsor-plaque-surface"></div>
-    </div>`
+  const mountsTemplate = document.createElement('template')
+  mountsTemplate.innerHTML = '<div class="sponsor-plaque-mounts" aria-hidden="true"><span></span><span></span><span></span><span></span></div>'
 
-  for (const sponsor of sponsors) {
-    const item = document.createElement('li')
-    item.className = 'sponsor-grid-item'
-    item.dataset.size = sponsor.size
+  function renderCard(sponsor: Sponsor): HTMLLIElement {
+    const item = el('li', 'sponsor-grid-item')
+    item.dataset.tier = String(sponsor.tier)
     item.dataset.sponsorId = sponsor.id
-    const plaque = plaqueTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement
-    const logoFrame = document.createElement(sponsor.url ? 'a' : 'div')
-    logoFrame.className = sponsor.url ? 'sponsor-logo-link' : 'sponsor-logo-frame'
+    // The whole plaque is one link to the sponsor's website; without a URL it is a plain card.
+    let plaque: HTMLElement
     if (sponsor.url) {
-      logoFrame.setAttribute('href', sponsor.url)
-      logoFrame.setAttribute('target', '_blank')
-      logoFrame.setAttribute('rel', 'noopener noreferrer')
-      logoFrame.setAttribute('aria-label', `Visit ${sponsor.name} (opens in a new tab)`)
+      const link = el('a', 'sponsor-plaque sponsor-card-link')
+      link.href = sponsor.url
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      plaque = link
+    } else {
+      plaque = el('div', 'sponsor-plaque')
     }
+    plaque.append(mountsTemplate.content.firstElementChild!.cloneNode(true))
+    const surface = el('div', 'sponsor-plaque-surface')
 
-    const image = document.createElement('img')
-    image.className = 'sponsor-logo'
-    image.alt = sponsor.name
+    const logoFrame = el('div', 'sponsor-logo-frame')
+    const image = el('img', 'sponsor-logo')
+    image.alt = '' // The name is announced by the heading below.
     image.loading = 'lazy'
     image.decoding = 'async'
     image.draggable = false
-    const fallback = document.createElement('p')
-    fallback.className = 'sponsor-logo-fallback'
-    fallback.textContent = sponsor.name
+    const fallback = el('p', 'sponsor-logo-fallback', sponsor.name)
+    fallback.setAttribute('aria-hidden', 'true')
     fallback.hidden = true
     image.addEventListener('error', () => {
       image.hidden = true
@@ -53,18 +54,34 @@ export function mountSponsorsGrid(host: HTMLElement, sponsors: readonly Sponsor[
     }, { once: true, signal: events.signal })
     image.src = sponsor.image
     logoFrame.append(image, fallback)
-    plaque.querySelector('.sponsor-plaque-surface')!.append(logoFrame)
+
+    const body = el('div', 'sponsor-card-body')
+    body.append(el('h4', 'sponsor-name', sponsor.name))
+    if (sponsor.badge) body.append(el('p', 'sponsor-badge', sponsor.badge))
+    body.append(el('p', 'sponsor-description', sponsor.description))
+    if (sponsor.url) body.append(el('span', 'sponsor-sr-only', '(opens in a new tab)'))
+
+    surface.append(logoFrame, body)
+    plaque.append(surface)
     item.append(plaque)
-    grid.append(item)
+    return item
   }
 
-  if (!sponsors.length) {
-    const empty = document.createElement('li')
-    empty.className = 'sponsors-grid-empty'
-    empty.textContent = 'More sponsors coming soon.'
-    grid.append(empty)
+  for (const { tier, label } of sponsorTiers) {
+    const tierSponsors = sponsors.filter(sponsor => sponsor.tier === tier)
+    if (!tierSponsors.length) continue
+    const section = el('section', 'sponsors-tier')
+    section.dataset.tier = String(tier)
+    const tierHeading = el('h3', 'sponsors-tier-title', label)
+    tierHeading.id = `sponsors-grid-${id}-tier-${tier}`
+    const grid = el('ul', 'sponsors-grid')
+    grid.setAttribute('aria-labelledby', tierHeading.id)
+    grid.append(...tierSponsors.map(renderCard))
+    section.append(tierHeading, grid)
+    stage.append(section)
   }
-  stage.append(heading, grid)
+
+  if (!sponsors.length) stage.append(el('p', 'sponsors-grid-empty', 'More sponsors coming soon.'))
   host.append(stage)
 
   return { destroy() { events.abort(); stage.remove() } }

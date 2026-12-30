@@ -21,6 +21,7 @@ export const teamMembers: TeamMember[] = [
     id: 'member-01',
     order: 1,
     name: 'Ishika Mishra',
+    linkedinUrl: 'https://www.linkedin.com/in/imishra79/',
     position: 'Co-President',
     description: `
       lorem ipsum dolor sit amet
@@ -31,6 +32,7 @@ export const teamMembers: TeamMember[] = [
     id: 'member-02',
     order: 2,
     name: 'Ana Izma',
+    linkedinUrl: 'https://www.linkedin.com/in/anaizma/',
     position: 'Co-President',
     description: `
       lorem ipsum dolor sit amet
@@ -66,7 +68,7 @@ export const teamMembers: TeamMember[] = [
     websiteUrl: 'https://zeespanto.com/',
     linkedinUrl: 'https://www.linkedin.com/in/zelanespanto/',
     githubUrl: 'https://github.com/zelaneroz',
-    position: 'Web Developer',
+    position: 'Website Lead',
     description: `
        Mabuhay! I'm Zee. I've been involved in various AI and design projects in industry and research settings, and I'm currently building Klariti and the CWRU AI Collective while volunteering as a designer for Head, Heart, and Hands.
        
@@ -95,7 +97,7 @@ export const teamMembers: TeamMember[] = [
     linkedinUrl: 'https://www.linkedin.com/in/blessing-masanga/',
     position: 'PR/Marketing',
     description: `
-      lorem ipsum dolor sit amet
+      Mambo! I'm Blessing, and I'm passionate about using technology to explore entrepreneurship, sustainability, and everything in between. I love spontaneous projects, hackathons, competitions, and turning seemingly crazy ideas into something real. Outside of computer science, I enjoy writing poetry, traveling, meeting new people, and exploring unfamiliar places. I'm always up for trying something new, taking on seemingly impossible challenges, and finding creative ways to make a difference!
     `.trim(),
     imagePath: '/team/Blessing.png',
   },
